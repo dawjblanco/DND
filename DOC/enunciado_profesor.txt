@@ -1,0 +1,160 @@
+APLICACIÓN PERSONAL CON OPENCODE
+
+
+1. DESCRIPCIÓN GENERAL
+
+De forma individual, cada alumno desarrollará una aplicación web de temática libre con
+ReactJS y Bootstrap, trabajando como lo haría un equipo de desarrollo en una empresa:
+con control de versiones, tareas gestionadas mediante issues, un flujo de ramas ordenado,
+despliegue automatizado y persistencia en una base de datos remota.
+
+El objetivo no es solo que la aplicación funcione, sino demostrar que domina el ciclo
+completo de desarrollo: planificar, desarrollar, integrar, desplegar, documentar y defender su
+trabajo.
+
+
+2. OBJETIVOS DEL PROYECTO
+
+A continuación se presentan algunos objetivos que se pretenden lograr con este proyecto:
+
+- Aplicar de forma integrada los conocimientos adquiridos durante el ciclo (frontend,
+  backend, bases de datos, despliegue).
+- Trabajar con un flujo de desarrollo profesional basado en GitHub.
+- Integrar servicios externos: base de datos remota (Firebase) y, preferiblemente, una
+  API de terceros.
+- Documentar técnicamente un proyecto de forma clara y reproducible.
+- Comunicar y defender oralmente decisiones técnicas y problemas encontrados.
+
+
+3. REQUISITOS OBLIGATORIOS
+
+TRABAJO INDIVIDUAL
+Cada alumno desarrolla su propio proyecto.
+
+TEMÁTICA LIBRE
+El alumno elige el tipo de aplicación, que debe tener una funcionalidad real y un alcance
+realista. Lo más importante es que el proyecto sea funcional.
+
+REACTJS Y BOOTSTRAP
+La aplicación se desarrolla con ReactJS para la lógica e interfaz y Bootstrap para el diseño.
+
+REPOSITORIO EN GITHUB
+Todo el código y la gestión del proyecto viven en GitHub.
+
+GESTIÓN MEDIANTE ISSUES
+Cada tarea o funcionalidad se registra como issue, con un mínimo de 10 issues.
+
+FLUJO DE RAMAS
+Trabajo diario en la rama dev; Pull Requests hacia main cuando se estime oportuno.
+
+DESPLIEGUE EN GITHUB PAGES
+La aplicación se publica con GitHub Pages desde el repositorio (opcionalmente automatizado
+con GitHub Actions).
+
+BASE DE DATOS REMOTA
+Uso de Firebase (Firestore o Realtime Database) para guardar información.
+
+API EXTERNA
+Muy valorada: integrar datos de una API pública en la aplicación.
+
+
+4. FLUJO DE TRABAJO CON GIT Y GITHUB
+
+Se pide un flujo «empresarial» sencillo:
+
+1. ISSUE: se crea el issue de la tarea.
+2. DESARROLLO EN DEV: se hacen commits en la rama dev referenciando el issue.
+3. PULL REQUEST A MAIN: cuando hay una versión estable, se abre un PR de dev hacia
+   main, con título y descripción de los cambios.
+4. MERGE Y DESPLIEGUE: tras fusionar el PR, el despliegue se lanza automáticamente.
+5. CIERRE DE ISSUES: los issues resueltos se cierran, preferiblemente mediante palabras
+   clave en commits o PR, o de forma manual.
+
+Buenas prácticas esperadas:
+
+- Mensajes de commit claros y en un formato coherente.
+- Commits pequeños y frecuentes, no uno enorme al final.
+- Historial de commits repartido a lo largo del tiempo del proyecto.
+- Un README.md con la descripción del proyecto y la URL desplegada.
+
+
+5. DOCUMENTACIÓN TÉCNICA
+
+1. Portada e identificación: nombre del proyecto, autor, curso, fecha y enlace al
+   repositorio y a la aplicación desplegada.
+2. Introducción: descripción de la aplicación, problema que resuelve, público objetivo
+   y motivación de la temática elegida.
+3. Objetivos y alcance: qué hace la aplicación y qué queda fuera.
+4. Requisitos: funcionales y no funcionales.
+5. Tecnologías utilizadas: lenguajes, frameworks, librerías y servicios, con una breve
+   justificación de cada elección.
+6. Arquitectura y diseño:
+   - Esquema general de la arquitectura.
+   - Estructura de carpetas del proyecto.
+   - Diseño de la interfaz (capturas o mockups).
+7. Modelo de datos: estructura de la base de datos en Firebase (colecciones,
+   documentos, campos) y reglas de seguridad aplicadas.
+8. Integración de API externa: API elegida, qué datos se obtienen, cómo se tratan y
+   limitaciones encontradas.
+9. Gestión del proyecto y flujo de trabajo:
+   - Descripción de las ramas y del flujo seguido.
+   - Resumen de issues (cantidad, etiquetas, organización).
+   - Ejemplos de Pull Requests relevantes.
+10. Despliegue: método utilizado, configuración de GitHub Pages (y del workflow, si se
+    usa), gestión de claves y URL final.
+11. Manual de usuario: guía de uso con capturas de las principales funcionalidades.
+12. Pruebas realizadas: qué se probó y cómo (casos de prueba básicos).
+13. Problemas encontrados y soluciones adoptadas: decisiones técnicas y
+    dificultades relevantes.
+14. Mejoras futuras y conclusiones: posibles ampliaciones y valoración personal del
+    proceso.
+15. Bibliografía y recursos: documentación, tutoriales y herramientas consultadas.
+
+
+6. DEFENSA DEL PROYECTO
+
+FORMATO
+Exposición sencilla de 3 a 5 minutos.
+
+CONTENIDO ESPERADO
+
+1. Qué es la aplicación: temática, problema que resuelve y público al que va dirigida.
+2. Demostración rápida: mostrar las funcionalidades principales en funcionamiento.
+3. Problemas y decisiones: algunos obstáculos encontrados durante el proceso y
+   cómo se resolvieron (técnicos o de organización).
+
+HERRAMIENTA DE APOYO
+Libre (presentación de diapositivas, vídeo corto, etc.).
+
+Evitar demos en directo para que no surjan errores inesperados que puedan paralizar la
+defensa. Si se desea enseñar la aplicación, lo mejor es un vídeo.
+
+
+7. ELEMENTOS EVALUABLES
+
+DOCUMENTACIÓN TÉCNICA
+Peso: 40 %
+Qué se entrega: documento según el índice acordado.
+Qué se valora: claridad, completitud y reproducibilidad.
+
+APLICACIÓN
+Peso: 40 %
+Qué se entrega: enlace al repositorio de GitHub.
+Qué se valora: aplicación funcional, uso de Git/GitHub, issues, flujo dev/main,
+despliegue, Firebase y API.
+
+DEFENSA
+Peso: 20 %
+Qué se entrega: presentación o herramienta de apoyo y exposición.
+Qué se valora: claridad, ajuste al tiempo, demostración y reflexión sobre decisiones
+y problemas.
+
+
+8. ¿QUÉ ENTREGAR?
+
+1. Enlace a Google Doc con la documentación del proyecto (con permisos de editor).
+2. Enlace a conversación con una IA (Gemini, ChatGPT, Claude…) en la que se hayan
+   desarrollado los agentes y se haya resuelto cualquier duda.
+3. Enlace al repositorio de Github.
+4. Enlace a los elementos utilizados para la defensa (presentación, Canva, vídeo en
+   Google Drive).
