@@ -32,7 +32,7 @@ El proyecto también permite poner en práctica diferentes tecnologías y conoci
 - Almacenamiento de información en bases de datos NoSQL.
 - Control de versiones mediante Git y GitHub.
 - Automatización del despliegue.
-- Desarrollo asistido por inteligencia artificial mediante OpenCode y agentes especializados.
+- Desarrollo asistido por inteligencia artificial mediante agentes personalizados de GitHub Copilot en Visual Studio Code.
 
 # 3. Objetivos
 
@@ -50,7 +50,7 @@ Desarrollar una aplicación web que permita a los usuarios gestionar sus persona
 6. Implementar operaciones CRUD para los personajes.
 7. Organizar el desarrollo mediante GitHub Issues, ramas y Pull Requests.
 8. Automatizar la publicación de la aplicación mediante GitHub Actions.
-9. Utilizar OpenCode y agentes de IA para apoyar las diferentes fases del desarrollo.
+9. Utilizar agentes de GitHub Copilot para apoyar las diferentes fases del desarrollo.
 10. Documentar la arquitectura, las decisiones técnicas y el proceso de desarrollo.
 
 # 4. Alcance del proyecto
@@ -132,7 +132,7 @@ El proyecto utilizará las siguientes tecnologías:
 | GitHub Pages | Publicación de la aplicación |
 | Vitest | Pruebas automatizadas |
 | React Testing Library | Pruebas de componentes |
-| OpenCode | Entorno de trabajo con agentes de IA |
+| GitHub Copilot en Visual Studio Code | Entorno de trabajo con agentes de IA |
 
 ## 5.1. Frontend
 
@@ -429,7 +429,7 @@ Las ocho épicas serán:
 | EP-05 | Gestión de personajes |
 | EP-06 | Pruebas y calidad |
 | EP-07 | GitHub y despliegue |
-| EP-08 | OpenCode y documentación |
+| EP-08 | Agentes de Copilot y documentación |
 
 Las prioridades se organizarán de la siguiente manera:
 
@@ -440,9 +440,9 @@ Las prioridades se organizarán de la siguiente manera:
 
 El backlog completo estará documentado en `BACKLOG.md` y se trasladará a GitHub Issues para realizar el seguimiento real del desarrollo.
 
-# 10. Utilización de inteligencia artificial: OpenCode
+# 10. Utilización de inteligencia artificial: GitHub Copilot
 
-Para apoyar el desarrollo se utilizará OpenCode, un entorno que permite trabajar con diferentes agentes de inteligencia artificial.
+Para apoyar el desarrollo se utilizarán agentes personalizados de GitHub Copilot en Visual Studio Code, definidos en `.github/agents/`.
 
 La intención no será delegar todo el proyecto a un único agente, sino dividir el trabajo en tareas concretas y especializadas.
 
@@ -592,7 +592,9 @@ DND pretende ser una aplicación web que facilite la gestión de personajes de j
 
 La primera versión se centrará en ofrecer un sistema funcional de registro de usuarios y gestión de personajes de Dungeons & Dragons, integrando una API externa y Firebase para almacenar la información.
 
-El proyecto se desarrollará de manera organizada, utilizando GitHub para gestionar las tareas y versiones, y OpenCode junto con agentes especializados como apoyo durante el proceso.
+El proyecto se desarrollará de manera organizada, utilizando GitHub para gestionar las tareas y versiones, y agentes de Copilot como apoyo durante el proceso.
+
+> **Nota académica:** el enunciado original incluido en `DOC/enunciado_profesor.txt` menciona OpenCode. El proyecto ha elegido Copilot en VS Code; se debe confirmar con el docente que esta herramienta satisface el requisito.
 
 La arquitectura propuesta permitirá ampliar progresivamente la aplicación, incorporando en el futuro nuevas funcionalidades como mapas, campañas, comunidad y compatibilidad con otros sistemas de rol.
 

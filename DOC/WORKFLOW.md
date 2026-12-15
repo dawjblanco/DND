@@ -4,7 +4,7 @@
 **Desarrollador:** Javier Blanco García  
 **Asignatura:** Framework  
 **Control de versiones:** Git y GitHub  
-**Herramienta de IA:** OpenCode  
+**Herramienta de IA:** GitHub Copilot en Visual Studio Code
 **Versión del documento:** 1.0  
 **Estado:** Planificación inicial
 
@@ -18,14 +18,14 @@ El objetivo es establecer un procedimiento organizado para gestionar el código,
 
 Se utilizarán Git y GitHub para controlar los cambios del proyecto, gestionar las tareas mediante Issues y revisar las modificaciones mediante Pull Requests.
 
-Además, se utilizará OpenCode como herramienta de apoyo al desarrollo, con diferentes agentes especializados en frontend, Firebase, API, pruebas y documentación.
+Además, se utilizarán agentes personalizados de Copilot para apoyar el desarrollo de frontend, Firebase, API, pruebas y documentación.
 
 # 2. Herramientas de trabajo
 
 | Herramienta | Utilización |
 |---|---|
 | Visual Studio Code | Edición y revisión del código |
-| OpenCode | Desarrollo asistido por agentes de IA |
+| GitHub Copilot en VS Code | Desarrollo asistido por agentes de IA |
 | Git | Control de versiones |
 | GitHub | Repositorio y organización |
 | GitHub Issues | Gestión de tareas |
@@ -283,7 +283,7 @@ Se utilizarán etiquetas para clasificar las tareas.
 | `testing` | Amarillo | Pruebas |
 | `documentation` | Azul claro | Documentación |
 | `deployment` | Verde oscuro | Despliegue |
-| `opencode` | Violeta | Agentes IA |
+| `copilot` | Violeta | Agentes IA |
 | `bug` | Rojo | Errores |
 | `enhancement` | Turquesa | Mejoras |
 
@@ -369,9 +369,9 @@ Antes de aceptar un Pull Request se comprobará:
 - Que no expone credenciales ni secretos.
 - Que la documentación está actualizada cuando corresponde.
 
-# 9. Organización del trabajo con OpenCode
+# 9. Organización del trabajo con agentes de Copilot
 
-OpenCode se utilizará como herramienta de apoyo durante el desarrollo.
+GitHub Copilot en VS Code se utilizará como herramienta de apoyo durante el desarrollo.
 
 El proyecto contará con diferentes agentes especializados.
 
@@ -549,6 +549,6 @@ El flujo de trabajo de DND permitirá desarrollar la aplicación de forma organi
 
 Git y GitHub se utilizarán para controlar las versiones, gestionar las tareas y revisar las modificaciones.
 
-OpenCode y sus agentes ayudarán a implementar las diferentes partes del proyecto, pero todas las modificaciones importantes deberán ser revisadas por el desarrollador.
+Los agentes personalizados de Copilot ayudarán a implementar las diferentes partes del proyecto, pero todas las modificaciones importantes deberán ser revisadas por el desarrollador.
 
 Este procedimiento permitirá mantener una separación entre desarrollo, revisión y publicación, reduciendo errores y facilitando el cumplimiento de los objetivos académicos.

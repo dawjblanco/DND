@@ -11,7 +11,7 @@ La plataforma pretende ofrecer un espacio donde los usuarios puedan crear, perso
 ## 🎯 Objetivos del proyecto
 
 - Aprender y aplicar React en el desarrollo de una aplicación web.
-- Experimentar con herramientas de inteligencia artificial orientadas al desarrollo, especialmente **OpenCode**.
+- Experimentar con agentes de **GitHub Copilot en Visual Studio Code**.
 - Aprender a trabajar con agentes de IA especializados en diferentes tareas.
 - Diseñar una arquitectura modular y escalable.
 - Implementar funcionalidades relacionadas con los juegos de rol de mesa.
@@ -62,7 +62,7 @@ Esta ampliación no forma parte del alcance inicial.
 | JavaScript | Lógica de la aplicación |
 | HTML5 | Estructura |
 | CSS3 | Diseño y estilos |
-| Visual studio code  | Entorno de trabajo con agentes de IA |
+| Visual Studio Code y GitHub Copilot | Entorno de trabajo con agentes de IA |
 | Agentes de IA | Asistencia en planificación, desarrollo y pruebas |
 | Git / GitHub | Control de versiones y colaboración |
 
@@ -72,7 +72,7 @@ Esta ampliación no forma parte del alcance inicial.
 
 Uno de los objetivos principales de este proyecto es experimentar con el desarrollo asistido por agentes de inteligencia artificial.
 
-Se utilizará OpenCode como herramienta para organizar y coordinar diferentes agentes, asignándoles tareas específicas durante las distintas fases del proyecto.
+Se utilizarán agentes personalizados de GitHub Copilot en Visual Studio Code, definidos en `.github/agents/`, para organizar tareas especializadas.
 
 Se pretende experimentar con tareas como:
 
@@ -85,6 +85,27 @@ Se pretende experimentar con tareas como:
 - Revisión y documentación del código.
 
 El desarrollo será supervisado y validado para comprender el código generado y evaluar las aportaciones de los agentes.
+
+> **Nota académica:** el enunciado original de la asignatura menciona OpenCode. En este repositorio se ha elegido Copilot en VS Code; conviene confirmar con el docente que esta herramienta satisface ese requisito.
+
+## Puesta en marcha
+
+Requisitos: Node.js `>=22.12.0` y npm `>=10`.
+
+```bash
+npm ci
+npm run dev
+```
+
+Comprobaciones disponibles:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+El proyecto incluye React, Vite, Bootstrap, React Router, ESLint, Vitest y React Testing Library. La configuración de Firebase se deja pendiente; no se han añadido credenciales ni integración Firebase.
 
 ## 🚀 Desarrollo por versiones
 
@@ -111,7 +132,7 @@ La documentación del proyecto recogerá:
 - Requisitos funcionales y no funcionales.
 - Modelo de datos.
 - Planificación de versiones.
-- Configuración y utilización de OpenCode.
+- Configuración y utilización de agentes personalizados de Copilot.
 - Organización y responsabilidades de los agentes.
 - Problemas encontrados y soluciones aplicadas.
 - Evaluación del proceso de desarrollo asistido por IA.

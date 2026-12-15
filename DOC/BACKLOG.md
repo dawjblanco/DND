@@ -14,7 +14,7 @@ Este documento recoge la planificación del desarrollo de DND mediante un backlo
 
 El backlog contiene las funcionalidades, mejoras y trabajos técnicos necesarios para construir la primera versión funcional de la aplicación.
 
-Las tareas se organizarán mediante épicas, prioridades, estados y criterios de aceptación. Esta organización permitirá controlar el progreso del proyecto y facilitará la distribución del trabajo entre el desarrollador y los agentes de inteligencia artificial utilizados mediante OpenCode.
+Las tareas se organizarán mediante épicas, prioridades, estados y criterios de aceptación. Esta organización permitirá controlar el progreso del proyecto y facilitará la distribución del trabajo entre el desarrollador y los agentes personalizados de GitHub Copilot.
 
 El backlog inicial está compuesto por **60 tareas distribuidas en 8 épicas**.
 
@@ -24,7 +24,7 @@ El backlog inicial está compuesto por **60 tareas distribuidas en 8 épicas**.
 - Establecer prioridades según la importancia de cada funcionalidad.
 - Facilitar el seguimiento del progreso.
 - Relacionar las tareas con GitHub Issues.
-- Facilitar la asignación de tareas a los agentes de OpenCode.
+- Facilitar la asignación de tareas a los agentes personalizados de Copilot.
 - Evitar desarrollar funcionalidades fuera del alcance de la primera versión.
 - Mantener una planificación que permita ampliar el proyecto en el futuro.
 
@@ -80,7 +80,7 @@ Se utilizarán las siguientes etiquetas para clasificar las Issues:
 | `testing` | Pruebas y calidad |
 | `documentation` | Documentación |
 | `deployment` | Publicación y despliegue |
-| `opencode` | Agentes e inteligencia artificial |
+| `copilot` | Agentes e inteligencia artificial |
 | `bug` | Corrección de errores |
 | `enhancement` | Mejoras y nuevas funcionalidades |
 
@@ -97,7 +97,7 @@ El proyecto se divide en ocho épicas principales:
 | EP-05 | Gestión de personajes | Implementar el CRUD de personajes |
 | EP-06 | Pruebas y calidad | Verificar el funcionamiento |
 | EP-07 | GitHub y despliegue | Gestionar versiones y publicación |
-| EP-08 | OpenCode y documentación | Organizar los agentes y documentar |
+| EP-08 | Agentes de Copilot y documentación | Organizar los agentes y documentar |
 
 ---
 
@@ -273,13 +273,13 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 - La aplicación está publicada y accesible.
 - Los cambios integrados en la rama estable pueden desplegarse automáticamente.
 
-## EP-08. OpenCode y documentación
+## EP-08. Agentes de Copilot y documentación
 
 **Objetivo:** organizar el uso de inteligencia artificial y mantener documentado el desarrollo.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-052 | Configurar OpenCode para el proyecto | P1 | Pendiente |
+| DND-052 | Configurar agentes personalizados de Copilot | P1 | Pendiente |
 | DND-053 | Crear el archivo principal AGENTS.md | P1 | Pendiente |
 | DND-054 | Configurar los agentes especializados | P1 | Pendiente |
 | DND-055 | Documentar la metodología de trabajo con agentes | P1 | Pendiente |
@@ -291,7 +291,7 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 **Criterios de aceptación:**
 
-- OpenCode está configurado.
+- Los agentes personalizados de Copilot están configurados.
 - Los agentes tienen responsabilidades definidas.
 - Existen instrucciones para evitar modificaciones no deseadas.
 - La arquitectura y la base de datos están documentadas.
@@ -349,9 +349,9 @@ Se utilizará una convención sencilla para mantener el historial de Git organiz
 | `test` | Añadir o modificar pruebas | `test: añadir pruebas de autenticación` |
 | `chore` | Configuración y mantenimiento | `chore: configurar vite` |
 
-# 9. Relación entre OpenCode y el backlog
+# 9. Relación entre Copilot y el backlog
 
-Los agentes de OpenCode trabajarán a partir de las tareas definidas en el backlog.
+Los agentes personalizados de Copilot trabajarán a partir de las tareas definidas en el backlog.
 
 La asignación será orientativa:
 
@@ -402,7 +402,7 @@ Para considerar terminada la primera versión del proyecto deberán cumplirse lo
 - [ ] Repositorio organizado con `main` y `dev`.
 - [ ] Despliegue mediante GitHub Actions y GitHub Pages.
 - [ ] Documentación técnica.
-- [ ] Documentación del uso de OpenCode y sus agentes.
+- [ ] Documentación del uso de Copilot y sus agentes.
 - [ ] Presentación y defensa del proyecto.
 
 ---

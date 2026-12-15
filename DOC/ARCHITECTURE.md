@@ -28,7 +28,7 @@ Los principales objetivos son:
 - Evitar duplicar código.
 - Facilitar la reutilización de componentes.
 - Proteger los datos de los usuarios.
-- Permitir que los agentes de OpenCode trabajen sobre partes independientes.
+- Permitir que los agentes personalizados de Copilot trabajen sobre partes independientes.
 - Facilitar la incorporación de nuevos sistemas de rol en futuras versiones.
 
 # 3. Tecnologías y responsabilidades
@@ -596,9 +596,9 @@ Se podrán añadir perfiles públicos y opciones para compartir personajes.
 
 Estas funcionalidades no forman parte del alcance de la primera versión.
 
-# 14. Organización de la arquitectura con OpenCode
+# 14. Organización de la arquitectura con agentes de Copilot
 
-OpenCode y sus agentes utilizarán este documento como referencia técnica.
+Los agentes personalizados de Copilot utilizarán este documento como referencia técnica.
 
 Cada agente deberá respetar la separación de responsabilidades.
 
@@ -635,7 +635,7 @@ Los agentes deberán:
 | D&D 5e API | Proporciona información externa del juego |
 | GitHub Pages | Permite publicar el frontend |
 | GitHub Actions | Automatiza el despliegue |
-| OpenCode | Facilita la colaboración con agentes especializados |
+| GitHub Copilot en VS Code | Facilita la colaboración con agentes especializados |
 
 # 16. Conclusión
 

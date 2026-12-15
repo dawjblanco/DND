@@ -618,9 +618,9 @@ Estas colecciones no se crearán hasta que se desarrollen sus funcionalidades.
 
 Se evitará añadir estructuras innecesarias antes de necesitarlas.
 
-# 14. Organización con OpenCode
+# 14. Organización con agentes de Copilot
 
-El agente encargado de Firebase utilizará este documento como referencia para implementar la base de datos.
+El agente Backend & Data Developer utilizará este documento como referencia para implementar la base de datos.
 
 Sus responsabilidades serán:
 
