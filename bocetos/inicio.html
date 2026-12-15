@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#38251a">
+    <meta name="description" content="Prepara tu próxima aventura en una mesa de taberna.">
+    <title>DND — La mesa de aventuras</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --wood-dark: #241710;
+        --wood: #493021;
+        --wood-light: #68462c;
+        --paper: #e9d8ae;
+        --paper-light: #f2e6c6;
+        --paper-shadow: #c9b17e;
+        --ink: #32271b;
+        --ink-soft: #51412c;
+        --forest: #354638;
+        --red: #7c3e32;
+        --brass: #a77a39;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        scroll-behavior: smooth;
+        scroll-padding-top: 1rem;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(12px, 2.4vw, 34px);
+        background:
+          radial-gradient(ellipse at 50% 48%, rgb(179 123 67 / 17%), transparent 57%),
+          repeating-linear-gradient(3deg, transparent 0 42px, rgb(20 10 5 / 16%) 43px 45px, transparent 47px 88px),
+          repeating-linear-gradient(91deg, rgb(238 187 115 / 4%) 0 2px, transparent 2px 76px),
+          linear-gradient(132deg, #533824 0%, #38251a 48%, #291a13 100%);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #6d381e;
+        outline-offset: 4px;
+        border-radius: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 10;
+        top: 0.6rem;
+        left: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        transform: translateY(-160%);
+        background: var(--paper-light);
+        border: 2px solid var(--forest);
+        color: var(--ink);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .table {
+        width: min(1320px, 100%);
+        min-height: calc(100vh - clamp(24px, 4.8vw, 68px));
+        margin: 0 auto;
+        padding: clamp(10px, 1.5vw, 22px);
+        position: relative;
+        isolation: isolate;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 46px, rgb(31 18 11 / 15%) 47px 49px, transparent 50px 94px),
+          repeating-linear-gradient(90deg, rgb(226 175 110 / 5%) 0 2px, transparent 2px 112px),
+          linear-gradient(145deg, #68472e, #3b271c 46%, #5b3b27);
+        border: 1px solid rgb(209 163 101 / 45%);
+        border-radius: 9px;
+        box-shadow:
+          0 18px 48px rgb(12 7 4 / 52%),
+          inset 0 1px 0 rgb(255 227 174 / 16%),
+          inset 0 0 0 5px rgb(25 14 9 / 18%);
+      }
+
+      .table::before,
+      .table::after {
+        position: absolute;
+        z-index: -1;
+        width: 75px;
+        height: 75px;
+        border: 1px solid rgb(211 170 113 / 46%);
+        border-radius: 50%;
+        content: "";
+        box-shadow: inset 0 0 0 5px rgb(34 21 14 / 25%), 0 0 0 4px rgb(34 21 14 / 28%);
+      }
+
+      .table::before {
+        top: 26px;
+        left: 26px;
+      }
+
+      .table::after {
+        right: 26px;
+        bottom: 26px;
+      }
+
+      .parchment {
+        min-height: calc(100vh - clamp(24px, 4.8vw, 68px) - clamp(20px, 3vw, 44px) - 2px);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(18px, 3vw, 38px) clamp(18px, 4vw, 54px) 18px;
+        background:
+          radial-gradient(ellipse at 18% 22%, rgb(255 249 219 / 75%), transparent 40%),
+          radial-gradient(ellipse at 88% 76%, rgb(150 105 53 / 13%), transparent 40%),
+          repeating-linear-gradient(12deg, transparent 0 51px, rgb(120 88 47 / 4%) 52px 53px),
+          linear-gradient(112deg, var(--paper-light), var(--paper) 60%, #e6d2a3);
+        border: 1px solid #94754a;
+        border-radius: 2% 1.3% 2.2% 1.1% / 1.4% 1% 1.6% 1%;
+        box-shadow:
+          0 7px 14px rgb(15 9 5 / 38%),
+          0 0 0 5px rgb(34 20 12 / 25%),
+          inset 0 0 0 1px rgb(255 248 219 / 65%),
+          inset 0 0 32px rgb(107 76 37 / 13%);
+      }
+
+      .parchment::before {
+        position: absolute;
+        z-index: 0;
+        inset: 9px;
+        border: 1px solid rgb(112 84 47 / 30%);
+        border-radius: 1.6% 1% 1.4% 1%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .parchment::after {
+        position: absolute;
+        z-index: 0;
+        top: 0;
+        right: 8%;
+        width: 34px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgb(120 85 43 / 9%), transparent);
+        content: "";
+        pointer-events: none;
+      }
+
+      .site-header,
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      main {
+        min-height: 0;
+        display: flex;
+        flex: 1;
+      }
+
+      .site-header {
+        min-height: 52px;
+        padding: 0 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 1px solid rgb(102 77 44 / 40%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--forest);
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--brass);
+        border-radius: 50%;
+        color: var(--red);
+        font-size: 1.05rem;
+      }
+
+      .primary-nav ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: clamp(0.9rem, 2.5vw, 2rem);
+        list-style: none;
+      }
+
+      .primary-nav a {
+        color: #3e3426;
+        font-family: var(--serif);
+        font-size: 0.91rem;
+        font-weight: 700;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.24em;
+      }
+
+      .primary-nav a:hover {
+        color: var(--red);
+      }
+
+      .primary-nav .nav-access {
+        padding: 0.42rem 0.8rem;
+        background: var(--forest);
+        border: 1px solid #26352a;
+        border-radius: 3px;
+        color: #fff7e2;
+        text-decoration: none;
+      }
+
+      .primary-nav .nav-access:hover {
+        background: #26352a;
+      }
+
+      .map-stage {
+        flex: 1;
+        min-height: clamp(300px, 42vh, 390px);
+        margin: 17px 0 0;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: minmax(270px, 0.82fr) minmax(0, 1.18fr);
+        align-items: center;
+        border: 1px solid rgb(126 96 53 / 42%);
+        border-radius: 2px;
+        background:
+          linear-gradient(90deg, rgb(243 230 195 / 94%) 0%, rgb(241 228 191 / 86%) 32%, rgb(241 228 191 / 36%) 62%, rgb(241 228 191 / 20%) 100%),
+          repeating-linear-gradient(0deg, transparent 0 42px, rgb(93 105 68 / 10%) 43px 44px),
+          repeating-linear-gradient(90deg, transparent 0 42px, rgb(93 105 68 / 9%) 43px 44px),
+          #e4d3a9;
+        box-shadow: inset 0 0 26px rgb(102 75 38 / 16%);
+      }
+
+      .map-drawing {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero-copy {
+        max-width: 490px;
+        padding: clamp(14px, 3vw, 34px);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.55rem;
+        color: #67491f;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 450px;
+        margin-bottom: 0.65rem;
+        color: #28372c;
+        font-family: var(--serif);
+        font-size: clamp(2.35rem, 4.6vw, 4rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: #75472c;
+        font-style: italic;
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: 390px;
+        margin-bottom: 1rem;
+        color: #453b2d;
+        font-size: 0.94rem;
+        line-height: 1.48;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .button {
+        min-height: 42px;
+        padding: 0.56rem 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .button-primary {
+        background: var(--forest);
+        color: #fff8e6;
+      }
+
+      .button-primary:hover {
+        background: #26352a;
+      }
+
+      .button-secondary {
+        border-color: #775d34;
+        color: #352c20;
+      }
+
+      .button-secondary:hover {
+        background: rgb(255 249 229 / 65%);
+      }
+
+      .map-notes {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        width: min(47%, 520px);
+        height: calc(100% - 32px);
+        color: #3c3827;
+        pointer-events: none;
+      }
+
+      .map-label {
+        position: absolute;
+        padding: 0.16rem 0.38rem;
+        background: rgb(243 231 198 / 88%);
+        border-bottom: 1px solid rgb(89 70 40 / 55%);
+        color: #354234;
+        font-family: var(--serif);
+        font-size: clamp(0.68rem, 1vw, 0.82rem);
+        font-style: italic;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .label-north { top: 17%; left: 13%; }
+      .label-woods { top: 28%; right: 7%; }
+      .label-crossing { right: 13%; bottom: 25%; }
+
+      .compass {
+        position: absolute;
+        top: 3%;
+        right: 7%;
+        width: 38px;
+        height: 55px;
+        display: grid;
+        justify-items: center;
+        color: #37372a;
+        font-family: var(--serif);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .compass::after {
+        width: 0;
+        height: 0;
+        margin-top: -1px;
+        border-right: 8px solid transparent;
+        border-bottom: 23px solid var(--red);
+        border-left: 8px solid transparent;
+        content: "";
+      }
+
+      .map-caption {
+        position: absolute;
+        right: 0;
+        bottom: 2%;
+        margin: 0;
+        color: #423b2c;
+        font-family: var(--serif);
+        font-size: 0.74rem;
+        font-style: italic;
+        text-align: right;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 12px;
+        }
+
+        .table,
+        .parchment {
+          min-height: auto;
+        }
+
+        main {
+          flex: none;
+        }
+
+        .table {
+          padding: 10px;
+        }
+
+        .parchment {
+          padding: 16px;
+        }
+
+        .site-header {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.7rem;
+        }
+
+        .primary-nav {
+          width: 100%;
+        }
+
+        .primary-nav ul {
+          justify-content: space-between;
+          gap: 0.55rem;
+        }
+
+        .primary-nav a {
+          font-size: 0.82rem;
+        }
+
+        .map-stage {
+          min-height: 490px;
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 1fr;
+          align-items: start;
+          background:
+            linear-gradient(180deg, rgb(243 230 195 / 98%) 0%, rgb(241 228 191 / 94%) 39%, rgb(241 228 191 / 18%) 67%),
+            repeating-linear-gradient(0deg, transparent 0 42px, rgb(93 105 68 / 10%) 43px 44px),
+            repeating-linear-gradient(90deg, transparent 0 42px, rgb(93 105 68 / 9%) 43px 44px),
+            #e4d3a9;
+        }
+
+        .hero-copy {
+          max-width: 600px;
+          padding: 20px 20px 0;
+        }
+
+        h1 {
+          max-width: 520px;
+          font-size: clamp(2.55rem, 9vw, 3.8rem);
+        }
+
+        .map-notes {
+          top: 65%;
+          right: 16px;
+          width: calc(100% - 32px);
+          height: 33%;
+        }
+
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 8px;
+        }
+
+        .table {
+          padding: 7px;
+        }
+
+        .parchment {
+          padding: 13px;
+        }
+
+        .primary-nav ul {
+          justify-content: flex-start;
+          flex-wrap: wrap;
+        }
+
+        .primary-nav li:last-child {
+          margin-left: auto;
+        }
+
+        .map-stage {
+          min-height: clamp(440px, 60vh, 500px);
+        }
+
+        .hero-copy {
+          padding: 20px 14px 0;
+        }
+
+        .actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .map-label {
+          font-size: 0.66rem;
+        }
+      }
+
+      @media (min-width: 761px) and (max-height: 760px) {
+        body {
+          padding-top: 12px;
+          padding-bottom: 12px;
+        }
+
+        .table,
+        .table {
+          min-height: calc(100vh - 24px);
+        }
+
+        .table {
+          padding: 10px;
+        }
+
+        .parchment {
+          min-height: calc(100vh - 46px);
+          padding-top: 16px;
+          padding-bottom: 12px;
+        }
+
+        .map-stage {
+          min-height: 240px;
+          margin-top: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="table" id="inicio">
+      <div class="parchment">
+        <header class="site-header">
+          <a class="brand" href="#inicio" aria-label="DND, inicio">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DND</span>
+          </a>
+          <nav class="primary-nav" aria-label="Navegación principal">
+            <ul>
+              <li><a href="#inicio" aria-current="page">Inicio</a></li>
+              <li><a class="nav-access" href="#mapa">Abrir tu cuaderno</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <main id="contenido">
+          <section class="map-stage" id="mapa" aria-labelledby="hero-title">
+            <svg class="map-drawing" viewBox="0 0 1100 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#64704e" stroke-width="1.3" opacity=".42">
+                <path d="M470 40c60-50 150-42 206 13s112 67 167 20 116-39 180 9 92 44 131 15"/>
+                <path d="M459 51c60-50 150-42 206 13s112 67 167 20 116-39 180 9 92 44 131 15"/>
+                <path d="M448 62c60-50 150-42 206 13s112 67 167 20 116-39 180 9 92 44 131 15"/>
+                <path d="M525 330c66-45 132-50 192-18s119 28 173-9 111-53 172-17 108 36 151 4"/>
+                <path d="M520 342c66-45 132-50 192-18s119 28 173-9 111-53 172-17 108 36 151 4"/>
+                <path d="M756-25c-36 60-36 112-2 151s40 78 8 121-34 91-8 168"/>
+                <path d="M769-25c-36 60-36 112-2 151s40 78 8 121-34 91-8 168"/>
+                <path d="M782-25c-36 60-36 112-2 151s40 78 8 121-34 91-8 168"/>
+              </g>
+              <g fill="#42543c" opacity=".45">
+                <path d="m728 69 14-31 13 31-13-7zM768 88l17-38 15 38-15-8zM812 67l14-31 13 31-13-7zM851 95l16-35 15 35-15-7zM742 124l17-38 15 38-15-8z"/>
+                <path d="m933 291 13-29 12 29-12-6zM969 309l17-38 15 38-15-8zM1011 286l14-32 13 32-13-7z"/>
+              </g>
+              <path d="M495 298c51-41 82-6 125-38s70-87 127-50 66 64 118 18 77-69 116-32 63 13 110-28" fill="none" stroke="#8a4935" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+              <path d="M493 299c-7 32 7 51 37 59m337-131c32-1 48 16 53 46" fill="none" stroke="#8a4935" stroke-width="2" opacity=".75"/>
+              <g fill="#f3e5c1" stroke="#68492a" stroke-width="3">
+                <circle cx="495" cy="298" r="8"/>
+                <circle cx="620" cy="260" r="8"/>
+                <circle cx="747" cy="210" r="8"/>
+                <circle cx="865" cy="228" r="8"/>
+                <circle cx="991" cy="168" r="9"/>
+              </g>
+              <g fill="#714c2c" opacity=".72">
+                <path d="M544 95c17-12 37-12 54 0-17 12-37 12-54 0zm6 0c13 8 29 8 42 0-13-8-29-8-42 0z"/>
+                <path d="M886 93c17-12 37-12 54 0-17 12-37 12-54 0zm6 0c13 8 29 8 42 0-13-8-29-8-42 0z"/>
+                <path d="M572 345c16-11 34-11 50 0-16 11-34 11-50 0zm6 0c12 7 26 7 38 0-12-7-26-7-38 0z"/>
+              </g>
+            </svg>
+            <div class="hero-copy">
+              <p class="eyebrow">Una mesa · mil caminos</p>
+              <h1 id="hero-title">Tu aventura,<br><span>sobre la mesa.</span></h1>
+              <p>Reúne a tus héroes y prepara la próxima partida.</p>
+              <div class="actions">
+                <a class="button button-primary" href="#mapa">Empezar aventura</a>
+              </div>
+            </div>
+            <div class="map-notes" aria-hidden="true">
+              <span class="map-label label-north">Paso del Norte</span>
+              <span class="map-label label-woods">Bosque Viejo</span>
+              <span class="map-label label-crossing">Cruce del Cuervo</span>
+              <span class="compass">N</span>
+              <p class="map-caption">Cartografía de tus personajes</p>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
