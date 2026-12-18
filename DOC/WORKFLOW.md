@@ -6,7 +6,7 @@
 **Control de versiones:** Git y GitHub  
 **Herramienta de IA:** GitHub Copilot en Visual Studio Code
 **Versión del documento:** 1.0  
-**Estado:** Planificación inicial
+**Estado:** Planificación inicial; no describe un flujo de publicación ya operativo
 
 ---
 
@@ -30,7 +30,7 @@ Además, se utilizarán agentes personalizados de Copilot para apoyar el desarro
 | GitHub | Repositorio y organización |
 | GitHub Issues | Gestión de tareas |
 | GitHub Pull Requests | Revisión e integración de cambios |
-| GitHub Actions | Automatización y despliegue |
+| GitHub Actions | CI de lint, pruebas y compilación; no publica la aplicación |
 | React y Vite | Desarrollo de la aplicación |
 | Firebase | Autenticación y almacenamiento |
 
@@ -40,37 +40,38 @@ El proyecto estará alojado en GitHub.
 
 Se utilizará un único repositorio para almacenar el código fuente, la configuración y la documentación.
 
-La organización prevista será:
+La siguiente estructura es orientativa; las rutas de documentación reflejan la organización actual:
 
 ```text
 DND/
 │
 ├── public/
 ├── src/
-├── docs/
+├── DOC/
 │   ├── DESCRIPCION.md
 │   ├── BACKLOG.md
 │   ├── ARCHITECTURE.md
 │   ├── DATABASE.md
 │   ├── WORKFLOW.md
-│   ├── AGENTS.md
-│   └── TESTING.md
+│   └── PRESENTACION.md
 │
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml
+│       └── ci.yml
 │
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
+├── MANUAL_USUARIO.md
 ├── README.md
+├── TESTING.md
 ├── package.json
 └── vite.config.js
 ```
 
 La carpeta `src` contendrá la aplicación React.
 
-La carpeta `docs` contendrá la documentación técnica.
+La documentación técnica está en `DOC/`; `README.md`, `AGENTS.md`, `MANUAL_USUARIO.md` y `TESTING.md` están en la raíz.
 
 La carpeta `.github` almacenará los archivos de configuración de GitHub Actions.
 
@@ -211,7 +212,7 @@ Cuando `dev` contenga una versión funcional y revisada, se creará un Pull Requ
 
 Después de revisar los cambios, se integrarán en `main`.
 
-La integración en `main` iniciará el proceso de despliegue automático mediante GitHub Actions.
+El despliegue automático es el flujo objetivo, no una publicación disponible. Según el estado reflejado en el backlog y la guía de presentación, Pages está pendiente y reservada al usuario; estos pasos no certifican que el repositorio publique actualmente.
 
 # 6. Convención de commits
 
@@ -434,41 +435,30 @@ Deberá:
 
 Antes de integrar una rama en `dev`, se realizarán las comprobaciones correspondientes.
 
-Comandos principales:
+Comandos de comprobación definidos actualmente en `package.json`:
 
 ```bash
-npm install
-npm run dev
+npm ci
 npm run build
-npm run test
+npm test
+npm run lint
 ```
 
 Estos comandos permitirán:
 
-- Instalar las dependencias.
-- Ejecutar la aplicación en desarrollo.
+- Instalar las dependencias de forma reproducible.
 - Comprobar que se genera la compilación.
-- Ejecutar las pruebas automatizadas.
+- Ejecutar las pruebas automatizadas y ESLint.
 
 Los scripts deberán estar definidos en `package.json`.
 
 Si una tarea afecta a Firebase, también se comprobarán las reglas de seguridad correspondientes.
 
-# 11. Automatización con GitHub Actions
+# 11. Integración continua y publicación
 
-GitHub Actions se utilizará para automatizar el despliegue de la aplicación.
+El workflow actual es `.github/workflows/ci.yml`. Se ejecuta en `push` y `pull_request` dirigidos a `main` o `dev`, usa Node.js 24 e instala dependencias con `npm ci`; después ejecuta `npm run lint`, `npm test` y `npm run build`. No contiene un paso de publicación.
 
-El flujo principal estará asociado a la rama `main`.
-
-Cuando se integren cambios en esta rama:
-
-1. GitHub Actions iniciará el proceso.
-2. Se instalarán las dependencias.
-3. Se ejecutará la compilación de Vite.
-4. Se generará la carpeta `dist`.
-5. Se publicará el frontend en GitHub Pages.
-
-La publicación no modificará los datos de Firebase.
+GitHub Pages es un objetivo distinto y permanece pendiente/reservado al usuario según el backlog. No se debe presentar la CI como despliegue ni afirmar que la aplicación está publicada. La publicación no modificará los datos de Firebase.
 
 # 12. Gestión de versiones
 

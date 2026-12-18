@@ -105,7 +105,18 @@ npm test
 npm run build
 ```
 
-El proyecto incluye React, Vite, Bootstrap, React Router, ESLint, Vitest y React Testing Library. La configuración de Firebase se deja pendiente; no se han añadido credenciales ni integración Firebase.
+El proyecto incluye React, Vite, Bootstrap, React Router, ESLint, Vitest y React Testing Library. La aplicación actual es una demostración en memoria: no tiene autenticación ni persistencia activa con Firebase/Firestore. No se han añadido credenciales.
+
+## Documentación
+
+- [Manual de usuario](MANUAL_USUARIO.md)
+- [Pruebas y limitaciones](TESTING.md)
+- [Descripción y alcance](DOC/DESCRIPCION.md)
+- [Arquitectura prevista y estado actual](DOC/ARCHITECTURE.md)
+- [Diseño de datos previsto](DOC/DATABASE.md)
+- [Flujo de trabajo planificado](DOC/WORKFLOW.md)
+- [Backlog](DOC/BACKLOG.md)
+- [Guion de presentación](DOC/PRESENTACION.md)
 
 ## 🚀 Desarrollo por versiones
 

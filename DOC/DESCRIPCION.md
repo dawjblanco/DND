@@ -6,6 +6,8 @@
 
 ---
 
+> **Estado actual:** la aplicación ejecutable es una demostración local de personajes. Crear, consultar, editar y eliminar fichas funciona en memoria y los cambios se pierden al recargar. No hay registro/inicio de sesión ni persistencia activa con Firebase/Firestore. Existe un servicio para la API D&D 5e 2014, pero el formulario actual utiliza opciones demo y no demuestra consultas en vivo. El alcance V1.0 descrito a continuación es el objetivo del proyecto, no el estado ya entregado.
+
 # 1. Introducción
 
 DND es un proyecto de desarrollo web que consiste en crear una plataforma digital orientada a los juegos de rol de mesa, tomando como referencia inicial el universo de Dungeons & Dragons (D&D).
@@ -112,27 +114,26 @@ Estas funcionalidades podrán estudiarse e incorporarse en futuras versiones.
 
 # 5. Tecnologías utilizadas
 
-El proyecto utilizará las siguientes tecnologías:
+La tabla distingue las tecnologías elegidas para el proyecto de lo que está activo en la demo:
 
-| Tecnología | Utilización |
-|---|---|
-| HTML5 | Estructura de la aplicación |
-| CSS3 | Estilos personalizados |
-| JavaScript | Lógica de programación |
-| ReactJS | Desarrollo de la interfaz |
-| Bootstrap 5 | Diseño responsive y componentes visuales |
-| Vite | Entorno de desarrollo y compilación |
-| React Router | Navegación entre páginas |
-| Firebase Authentication | Autenticación de usuarios |
-| Cloud Firestore | Almacenamiento de personajes y datos |
-| D&D 5e API | Consulta de información del juego |
-| Git | Control de versiones |
-| GitHub | Repositorio y organización del trabajo |
-| GitHub Actions | Automatización del despliegue |
-| GitHub Pages | Publicación de la aplicación |
-| Vitest | Pruebas automatizadas |
-| React Testing Library | Pruebas de componentes |
-| GitHub Copilot en Visual Studio Code | Entorno de trabajo con agentes de IA |
+| Tecnología | Utilización prevista | Estado actual |
+|---|---|---|
+| HTML5 | Estructura de la aplicación | Implementado |
+| CSS3 | Estilos personalizados | Implementado |
+| JavaScript | Lógica de programación | Implementado |
+| ReactJS | Desarrollo de la interfaz | Implementado |
+| Bootstrap 5 | Diseño responsive y componentes visuales | Dependencia disponible; diseño usa también CSS propio |
+| Vite | Entorno de desarrollo y compilación | Implementado |
+| React Router | Navegación entre páginas | Implementado mediante `HashRouter` |
+| Firebase Authentication | Autenticación de usuarios | Previsto; no activo |
+| Cloud Firestore | Almacenamiento de personajes y datos | Previsto; no activo |
+| D&D 5e API | Consulta de información del juego | Servicio implementado; formulario demo, sin consulta en vivo verificada |
+| Git / GitHub | Control de versiones y organización del trabajo | Herramientas previstas para el flujo del proyecto |
+| GitHub Actions | Automatización del despliegue | CI de lint, pruebas y compilación; no publica la aplicación |
+| GitHub Pages | Publicación de la aplicación | Pendiente y reservada al usuario |
+| Vitest | Pruebas automatizadas | Configurado |
+| React Testing Library | Pruebas de componentes | Configurado |
+| GitHub Copilot en Visual Studio Code | Entorno de trabajo con agentes de IA | Herramienta de apoyo al desarrollo |
 
 ## 5.1. Frontend
 
@@ -148,17 +149,17 @@ React Router gestionará la navegación. Se utilizará HashRouter para facilitar
 
 ## 5.2. Backend y almacenamiento: Firebase
 
-Firebase será el servicio utilizado para gestionar la parte de backend del proyecto.
+Firebase es el servicio previsto para gestionar la parte de backend del proyecto; todavía no está conectado a la aplicación ejecutable.
 
 Se utilizarán principalmente dos servicios:
 
 **Firebase Authentication**
 
-Permitirá gestionar las cuentas de usuario, incluyendo el registro, el inicio de sesión y el cierre de sesión.
+Cuando se integre, permitirá gestionar las cuentas de usuario, incluyendo el registro, el inicio de sesión y el cierre de sesión.
 
 **Cloud Firestore**
 
-Será la base de datos NoSQL donde se almacenarán los personajes y la información asociada a cada usuario.
+Cuando se integre, será la base de datos NoSQL donde se almacenarán los personajes y la información asociada a cada usuario.
 
 Cada personaje tendrá asociado el identificador del usuario propietario. De esta manera, se podrá controlar qué información puede consultar o modificar cada usuario.
 
@@ -166,7 +167,7 @@ Se configurarán reglas de seguridad de Firestore para impedir que un usuario pu
 
 ## 5.3. API externa: D&D 5e API
 
-Se integrará la API pública D&D 5e API para consultar información relacionada con el juego.
+El proyecto incluye un servicio para consultar la API pública D&D 5e 2014. La interfaz actual del formulario usa opciones demo; no debe presentarse como una integración en vivo.
 
 Documentación oficial: https://docs.dnd5eapi.co/
 
@@ -224,7 +225,7 @@ La aplicación se dividirá principalmente en cuatro partes:
        PERSONAJES GUARDADOS
 ```
 
-GitHub Pages alojará la aplicación web. Firebase proporcionará los servicios de autenticación y almacenamiento, mientras que la API de D&D ofrecerá información externa.
+El diseño prevé GitHub Pages como alojamiento web y Firebase para autenticación y almacenamiento. No se debe interpretar este esquema como un despliegue o integración ya activos.
 
 No será necesario desarrollar un servidor propio tradicional para las funcionalidades previstas en esta primera versión.
 
@@ -283,27 +284,30 @@ DND/
 │   ├── App.jsx
 │   └── main.jsx
 │
-├── docs/
+├── DOC/
 │   ├── DESCRIPCION.md
 │   ├── BACKLOG.md
 │   ├── ARCHITECTURE.md
 │   ├── DATABASE.md
 │   ├── WORKFLOW.md
-│   └── AGENTS.md
+│   └── PRESENTACION.md
 │
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml
+│       └── ci.yml
 │
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
+├── MANUAL_USUARIO.md
 ├── index.html
 ├── package.json
+├── README.md
+├── TESTING.md
 └── vite.config.js
 ```
 
-Esta estructura podrá adaptarse durante el desarrollo, pero se intentará mantener la separación entre componentes, páginas, funcionalidades y servicios.
+Esta estructura es una propuesta para el objetivo V1.0, no un inventario del código actual. En particular, los módulos de autenticación y Firestore todavía no están activos; la documentación y el manual de esta demo se encuentran en `DOC/` y en la raíz, respectivamente.
 
 # 7. Modelo de datos inicial
 
@@ -372,7 +376,7 @@ El proyecto se gestionará mediante Git y GitHub.
 
 Se utilizará un sistema de ramas para separar el desarrollo de la versión estable.
 
-## 8.1. Ramas principales
+## 8.1. Ramas principales previstas
 
 **main**
 
@@ -396,7 +400,7 @@ Ejemplos:
 
 ## 8.2. Flujo de trabajo
 
-El proceso habitual será:
+El proceso objetivo será:
 
 1. Crear una Issue en GitHub.
 2. Crear una rama desde `dev`.
@@ -406,7 +410,7 @@ El proceso habitual será:
 6. Crear un Pull Request hacia `dev`.
 7. Revisar e integrar los cambios.
 8. Cuando la versión esté preparada, crear un Pull Request de `dev` hacia `main`.
-9. Publicar automáticamente la aplicación mediante GitHub Actions.
+9. Publicar la aplicación cuando el flujo de Pages esté autorizado y configurado. La publicación está pendiente; este procedimiento no implica que ya ocurra automáticamente.
 
 Se utilizarán etiquetas para clasificar las tareas, por ejemplo:
 
@@ -476,7 +480,7 @@ El desarrollador seguirá siendo responsable de revisar el código generado, com
 
 # 11. Pruebas y calidad
 
-Se utilizarán Vitest y React Testing Library para comprobar el funcionamiento de la aplicación.
+Se han configurado Vitest y React Testing Library para comprobar el funcionamiento de la demo. Las siguientes pruebas de autenticación, persistencia y rutas privadas son objetivos pendientes, no cobertura actual.
 
 Se realizarán pruebas sobre:
 
@@ -494,7 +498,7 @@ Las reglas de seguridad de Firestore se probarán para verificar que cada usuari
 
 # 12. Despliegue de la aplicación
 
-La aplicación se publicará utilizando GitHub Pages.
+La publicación mediante GitHub Pages es el objetivo previsto y permanece pendiente.
 
 Para automatizar el proceso se configurará GitHub Actions.
 
@@ -503,7 +507,7 @@ El flujo previsto será:
 1. Se integran los cambios en `main`.
 2. GitHub Actions ejecuta el proceso de compilación.
 3. Vite genera los archivos de producción en la carpeta `dist`.
-4. GitHub Pages publica el resultado.
+4. GitHub Pages publicará el resultado solo cuando la publicación esté autorizada y configurada; actualmente permanece pendiente.
 5. La aplicación queda disponible mediante una dirección pública.
 
 Firebase seguirá proporcionando los servicios de autenticación y base de datos, independientemente de dónde esté alojado el frontend.
@@ -569,20 +573,22 @@ Estas ampliaciones forman parte de la visión a largo plazo, pero no son necesar
 
 # 16. Documentación del proyecto
 
-La documentación se organizará mediante archivos Markdown dentro de la carpeta `docs/`.
+La documentación técnica se organiza en `DOC/`, junto con documentos de usuario y pruebas en la raíz.
 
 Los documentos principales serán:
 
 | Documento | Contenido |
 |---|---|
-| README.md | Presentación y puesta en marcha |
-| DESCRIPCION.md | Explicación general del proyecto |
-| BACKLOG.md | Planificación de las 60 tareas |
-| ARCHITECTURE.md | Arquitectura y estructura |
-| DATABASE.md | Modelo de datos de Firestore |
-| WORKFLOW.md | Organización de Git y GitHub |
-| AGENTS.md | Normas y configuración de agentes |
-| TESTING.md | Pruebas realizadas y resultados |
+| `README.md` (raíz) | Presentación y puesta en marcha |
+| `DOC/DESCRIPCION.md` | Explicación general y alcance |
+| `DOC/BACKLOG.md` | Planificación de las tareas |
+| `DOC/ARCHITECTURE.md` | Arquitectura prevista y estado actual |
+| `DOC/DATABASE.md` | Diseño previsto de datos Firestore |
+| `DOC/WORKFLOW.md` | Flujo de trabajo planificado |
+| `DOC/PRESENTACION.md` | Guion de presentación |
+| `AGENTS.md` (raíz) | Normas de agentes |
+| `MANUAL_USUARIO.md` (raíz) | Uso de la demostración |
+| `TESTING.md` (raíz) | Pruebas y limitaciones actuales |
 
 También se mantendrá documentación sobre los problemas encontrados, las decisiones tomadas y las soluciones aplicadas.
 
@@ -594,7 +600,7 @@ La primera versión se centrará en ofrecer un sistema funcional de registro de 
 
 El proyecto se desarrollará de manera organizada, utilizando GitHub para gestionar las tareas y versiones, y agentes de Copilot como apoyo durante el proceso.
 
-> **Nota académica:** el enunciado original incluido en `DOC/enunciado_profesor.txt` menciona OpenCode. El proyecto ha elegido Copilot en VS Code; se debe confirmar con el docente que esta herramienta satisface el requisito.
+> **Nota académica:** el enunciado de la asignatura menciona OpenCode. El proyecto ha elegido Copilot en VS Code; se debe confirmar con el docente que esta herramienta satisface el requisito. El enunciado no está incluido entre los documentos del repositorio.
 
 La arquitectura propuesta permitirá ampliar progresivamente la aplicación, incorporando en el futuro nuevas funcionalidades como mapas, campañas, comunidad y compatibilidad con otros sistemas de rol.
 

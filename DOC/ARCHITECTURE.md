@@ -8,6 +8,8 @@
 
 ---
 
+> **Estado de implementación:** este documento combina decisiones técnicas previstas con el diseño objetivo. La aplicación ejecutable actual es una demo con `HashRouter`, páginas de inicio, panel y personajes, y datos CRUD en memoria. Firebase Authentication y Firestore no están activos; la interfaz del formulario usa opciones demo y no se presenta como integración en vivo con la API. Los diagramas y componentes de autenticación, persistencia y publicación que siguen son objetivos de arquitectura, no funcionalidades disponibles.
+
 # 1. Introducción
 
 Este documento describe la arquitectura técnica de DND, una aplicación web destinada a la creación y gestión de personajes de juegos de rol, tomando como referencia inicial Dungeons & Dragons 5.ª edición.
@@ -33,28 +35,28 @@ Los principales objetivos son:
 
 # 3. Tecnologías y responsabilidades
 
-La arquitectura estará basada en una aplicación frontend desarrollada con React y servicios externos gestionados mediante Firebase y D&D 5e API.
+La arquitectura objetivo está basada en una aplicación frontend desarrollada con React y servicios externos previstos para Firebase y D&D 5e API.
 
-| Tecnología | Responsabilidad |
+| Tecnología | Responsabilidad y estado |
 |---|---|
-| ReactJS | Construcción de la interfaz |
-| JavaScript | Lógica de programación |
-| Bootstrap 5 | Diseño y componentes visuales |
-| Vite | Desarrollo y compilación |
-| React Router | Navegación entre páginas |
-| Firebase Authentication | Gestión de usuarios |
-| Cloud Firestore | Almacenamiento de datos |
-| D&D 5e API | Consulta de información del juego |
-| Vitest | Pruebas automatizadas |
-| React Testing Library | Pruebas de componentes |
-| GitHub Actions | Automatización |
-| GitHub Pages | Publicación de la aplicación |
+| ReactJS | Construcción de la interfaz — activo |
+| JavaScript | Lógica de programación — activo |
+| Bootstrap 5 | Dependencia disponible; diseño con estilos propios |
+| Vite | Desarrollo y compilación — activo |
+| React Router | Navegación con `HashRouter` — activa |
+| Firebase Authentication | Gestión de usuarios — prevista, no activa |
+| Cloud Firestore | Almacenamiento — previsto, no activo |
+| D&D 5e API | Servicio de consulta implementado; formulario demo, sin integración en vivo verificada |
+| Vitest | Pruebas automatizadas — configurado |
+| React Testing Library | Pruebas de componentes — configurado |
+| GitHub Actions | Automatización indicada en el backlog; no equivale a despliegue |
+| GitHub Pages | Publicación pendiente y reservada al usuario |
 
 # 4. Arquitectura general
 
 DND seguirá una arquitectura frontend modular que se comunicará con servicios externos.
 
-No se desarrollará un servidor backend propio para la primera versión. Firebase proporcionará los servicios de autenticación y almacenamiento, mientras que la API de D&D ofrecerá los datos del juego.
+No se prevé desarrollar un servidor backend propio para la primera versión. El diseño contempla Firebase para autenticación y almacenamiento y la API de D&D para datos del juego; esos servicios no están activos en la demo.
 
 ## 4.1. Diagrama general
 
@@ -594,9 +596,9 @@ sequenceDiagram
 
 # 11. Despliegue
 
-La aplicación se publicará en GitHub Pages.
+La publicación en GitHub Pages forma parte del diseño objetivo y permanece pendiente.
 
-GitHub Actions automatizará la compilación y publicación del frontend.
+GitHub Actions se contempla para automatizar la compilación. La publicación no está habilitada y requiere autorización/configuración del usuario.
 
 El proceso será:
 
@@ -607,7 +609,7 @@ El proceso será:
 5. Los cambios se integran en `main`.
 6. GitHub Actions ejecuta el proceso de compilación.
 7. Vite genera los archivos de producción.
-8. GitHub Pages publica la aplicación.
+8. GitHub Pages publicará la aplicación únicamente después de autorización y configuración; este paso no está activo.
 
 Firebase y D&D API seguirán funcionando como servicios externos.
 
@@ -670,17 +672,17 @@ DND/
 │   ├── App.jsx
 │   └── main.jsx
 │
-├── docs/
+├── DOC/
 │   ├── DESCRIPCION.md
 │   ├── BACKLOG.md
 │   ├── ARCHITECTURE.md
 │   ├── DATABASE.md
 │   ├── WORKFLOW.md
-│   └── AGENTS.md
+│   └── PRESENTACION.md
 │
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml
+│       └── ci.yml
 │
 ├── .env.example
 ├── .gitignore
@@ -690,7 +692,7 @@ DND/
 └── vite.config.js
 ```
 
-Esta estructura es una propuesta inicial. Podrá ajustarse cuando se implementen las funcionalidades, siempre manteniendo la separación de responsabilidades.
+Esta estructura es una propuesta inicial, no un inventario del código presente. La documentación técnica está en `DOC/`; `README.md`, `AGENTS.md`, `MANUAL_USUARIO.md` y `TESTING.md` están en la raíz. Las carpetas y componentes de autenticación, funcionalidades y publicación son parte del diseño previsto.
 
 # 13. Escalabilidad y futuras ampliaciones
 

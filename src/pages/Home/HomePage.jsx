@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function handleInternalAnchorClick(event) {
   const href = event.currentTarget.getAttribute('href')
 
@@ -53,18 +55,14 @@ function HomePage() {
             <nav className="home-nav" aria-label="Navegación principal">
               <ul>
                 <li>
-                  <a href="#inicio" aria-current="page" onClick={handleInternalAnchorClick}>
+                  <a href="#mapa" aria-current="page" onClick={handleInternalAnchorClick}>
                     Inicio
                   </a>
                 </li>
                 <li>
-                  <a
-                    className="home-nav-access"
-                    href="#mapa"
-                    onClick={handleInternalAnchorClick}
-                  >
+                  <Link className="home-nav-access" to="/dashboard">
                     Abrir tu cuaderno
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </nav>
@@ -131,13 +129,9 @@ function HomePage() {
                 </h1>
                 <p>Reúne a tus héroes y prepara la próxima partida.</p>
                 <div className="home-actions">
-                  <a
-                    className="home-button home-button-primary"
-                    href="#mapa"
-                    onClick={handleInternalAnchorClick}
-                  >
+                  <Link className="home-button home-button-primary" to="/dashboard">
                     Empezar aventura
-                  </a>
+                  </Link>
                 </div>
               </div>
 

@@ -9,6 +9,8 @@
 
 ---
 
+> **Estado de implementación:** este documento describe el modelo y las reglas previstos; no representa una base de datos conectada o desplegada. La demostración actual no tiene autenticación ni persistencia activa en Firestore. No se deben tratar los ejemplos de esquema o reglas de este documento como configuración en producción.
+
 # 1. Introducción
 
 Este documento define el diseño de la base de datos de DND.

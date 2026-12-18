@@ -62,6 +62,7 @@ Cuando las tareas se creen en GitHub, se podrán relacionar con sus correspondie
 | Pendiente | Todavía no se ha comenzado |
 | En progreso | Se está desarrollando |
 | Completada | Se ha implementado y revisado |
+| Parcial | Existe una versión limitada o demostrativa, pero no cumple todo el alcance de la tarea |
 | Bloqueada | No puede continuar por algún impedimento |
 
 Todas las tareas comenzarán inicialmente en estado pendiente.
@@ -164,9 +165,11 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 | DND-016 | Obtener el listado de clases disponibles | P0 | Completada |
 | DND-017 | Obtener el listado de razas disponibles | P0 | Completada |
 | DND-018 | Consultar los detalles de clases y razas | P1 | Completada |
-| DND-019 | Obtener información de habilidades y atributos | P1 | Pendiente |
-| DND-020 | Obtener información de equipamiento y conjuros | P2 | Pendiente |
-| DND-021 | Gestionar errores y estados de carga de las consultas | P1 | Pendiente |
+| DND-019 | Obtener información de habilidades y atributos | P1 | Completada |
+| DND-020 | Obtener información de equipamiento y conjuros | P2 | Completada |
+| DND-021 | Gestionar errores y estados de carga de las consultas | P1 | Parcial (errores de servicio cubiertos; sin consulta API integrada ni estado de carga en el formulario) |
+
+> **Nota:** DND-019 y DND-020 están implementadas en el servicio de datos: existen funciones para consultar habilidades, puntuaciones de habilidad, equipamiento y conjuros. DND-021 es parcial: el servicio normaliza respuestas y maneja errores, pero el formulario usa opciones demo y no muestra estados de carga de consultas API. Esto no implica que exista una interfaz completa de inventario o gestión visual de conjuros.
 
 **Criterios de aceptación:**
 
@@ -210,16 +213,16 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 |---|---|---|---|
 | DND-030 | Definir el modelo de datos de los personajes | P0 | Completada |
 | DND-031 | Crear el formulario de creación de personajes | P0 | Completada |
-| DND-032 | Integrar las clases y razas en el formulario | P0 | Completada |
+| DND-032 | Integrar las clases y razas en el formulario | P0 | Parcial (opciones demo; el formulario no consulta la API en vivo) |
 | DND-033 | Implementar la asignación de atributos principales | P0 | Completada |
 | DND-034 | Implementar el cálculo de valores derivados | P1 | Completada |
-| DND-035 | Guardar personajes en Firestore | P0 | Completada |
-| DND-036 | Mostrar el listado de personajes del usuario | P0 | Completada |
-| DND-037 | Implementar la edición de personajes | P0 | Completada |
-| DND-038 | Implementar la eliminación de personajes | P0 | Completada |
-| DND-039 | Crear la vista de detalle de un personaje | P0 | Completada |
+| DND-035 | Guardar personajes en Firestore | P0 | Pendiente (sin integración activa con Firestore) |
+| DND-036 | Mostrar el listado de personajes del usuario | P0 | Parcial (listado de datos demo en memoria) |
+| DND-037 | Implementar la edición de personajes | P0 | Parcial (edición demo en memoria) |
+| DND-038 | Implementar la eliminación de personajes | P0 | Parcial (eliminación demo en memoria) |
+| DND-039 | Crear la vista de detalle de un personaje | P0 | Parcial (fichas demo, sin persistencia) |
 
-> **Nota:** DND-035 a DND-039 están implementados como una demostración CRUD en memoria. Esta implementación no proporciona persistencia real en Firebase/Firestore, no garantiza la conservación de los datos al cerrar la aplicación y no sustituye la integración definitiva con la base de datos.
+> **Nota:** La interfaz ofrece una demostración CRUD en memoria para DND-036 a DND-039; no equivale a completar las tareas de gestión persistente. DND-035 sigue pendiente. Los cambios de demostración se pierden al recargar la página.
 
 **Criterios de aceptación:**
 
@@ -227,7 +230,7 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 - Se pueden seleccionar clases y razas disponibles.
 - Se pueden asignar los seis atributos principales.
 - Los valores derivados se calculan correctamente según las reglas implementadas.
-- La demostración permite consultar, editar y eliminar personajes.
+- La demostración permite consultar, editar y eliminar personajes en memoria; estas tareas siguen parciales hasta completar la gestión persistente.
 - La creación y modificación del CRUD demostrado se mantienen solo mientras se ejecuta la aplicación en memoria.
 - La persistencia real en Firestore, el aislamiento por usuario y la conservación al cerrar y volver a abrir la aplicación quedan pendientes de integración definitiva.
 
@@ -237,12 +240,12 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-040 | Configurar Vitest y React Testing Library | P1 | Pendiente |
-| DND-041 | Crear pruebas del sistema de autenticación | P1 | Pendiente |
-| DND-042 | Crear pruebas de creación y validación de personajes | P1 | Pendiente |
-| DND-043 | Crear pruebas de los servicios Firebase y API | P1 | Pendiente |
-| DND-044 | Comprobar las reglas de seguridad de Firestore | P0 | Pendiente |
-| DND-045 | Corregir errores y revisar el diseño responsive | P1 | Pendiente |
+| DND-040 | Configurar Vitest y React Testing Library | P1 | Completada |
+| DND-041 | Crear pruebas del sistema de autenticación | P1 | Bloqueada (Firebase Authentication no configurada) |
+| DND-042 | Crear pruebas de creación y validación de personajes | P1 | Completada |
+| DND-043 | Crear pruebas de los servicios Firebase y API | P1 | Completada |
+| DND-044 | Comprobar las reglas de seguridad de Firestore | P0 | Bloqueada (rules no desplegadas ni verificables) |
+| DND-045 | Corregir errores y revisar el diseño responsive | P1 | Completada |
 
 **Criterios de aceptación:**
 
@@ -258,12 +261,12 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-046 | Crear las ramas principales `main` y `dev` | P0 | Pendiente |
-| DND-047 | Establecer una convención de nombres para commits | P1 | Pendiente |
-| DND-048 | Configurar GitHub Actions | P0 | Pendiente |
-| DND-049 | Configurar Vite para GitHub Pages | P0 | Pendiente |
-| DND-050 | Publicar la aplicación en GitHub Pages | P0 | Pendiente |
-| DND-051 | Comprobar el despliegue después de integrar cambios mediante PR | P1 | Pendiente |
+| DND-046 | Crear las ramas principales `main` y `dev` | P0 | Bloqueada (solo existe rama main local; creación/rama remota reservada al usuario) |
+| DND-047 | Establecer una convención de nombres para commits | P1 | Completada |
+| DND-048 | Configurar GitHub Actions | P0 | Completada (CI ejecuta lint, pruebas y build; no publica Pages) |
+| DND-049 | Configurar Vite para GitHub Pages | P0 | Completada |
+| DND-050 | Publicar la aplicación en GitHub Pages | P0 | Bloqueada (la publicación en Pages está reservada al usuario) |
+| DND-051 | Comprobar el despliegue después de integrar cambios mediante PR | P1 | Pendiente (depende de DND-050) |
 
 **Criterios de aceptación:**
 
@@ -280,15 +283,15 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-052 | Configurar agentes personalizados de Copilot | P1 | Pendiente |
-| DND-053 | Crear el archivo principal AGENTS.md | P1 | Pendiente |
-| DND-054 | Configurar los agentes especializados | P1 | Pendiente |
-| DND-055 | Documentar la metodología de trabajo con agentes | P1 | Pendiente |
-| DND-056 | Documentar la arquitectura y el modelo de datos | P0 | Pendiente |
-| DND-057 | Documentar el flujo de trabajo y las Issues | P1 | Pendiente |
-| DND-058 | Crear un manual básico de usuario | P1 | Pendiente |
-| DND-059 | Documentar pruebas, incidencias y soluciones | P1 | Pendiente |
-| DND-060 | Preparar la presentación y defensa del proyecto | P0 | Pendiente |
+| DND-052 | Configurar agentes personalizados de Copilot | P1 | Completada |
+| DND-053 | Crear el archivo principal AGENTS.md | P1 | Completada |
+| DND-054 | Configurar los agentes especializados | P1 | Completada |
+| DND-055 | Documentar la metodología de trabajo con agentes | P1 | Completada |
+| DND-056 | Documentar la arquitectura y el modelo de datos | P0 | Completada |
+| DND-057 | Documentar el flujo de trabajo y las Issues | P1 | Completada |
+| DND-058 | Crear un manual básico de usuario | P1 | Completada |
+| DND-059 | Documentar pruebas, incidencias y soluciones | P1 | Completada |
+| DND-060 | Preparar la presentación y defensa del proyecto | P0 | Completada |
 
 **Criterios de aceptación:**
 

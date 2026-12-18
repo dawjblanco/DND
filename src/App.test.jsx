@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
@@ -16,7 +16,14 @@ describe('aplicación DND', () => {
 
     expect(screen.getByRole('heading', { name: /tu aventura.*sobre la mesa/i })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Navegación principal' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Empezar aventura' })).toHaveAttribute('href', '#mapa')
+    expect(screen.getByRole('link', { name: 'Abrir tu cuaderno' })).toHaveAttribute(
+      'href',
+      '#/dashboard',
+    )
+    expect(screen.getByRole('link', { name: 'Empezar aventura' })).toHaveAttribute(
+      'href',
+      '#/dashboard',
+    )
     expect(screen.getByRole('link', { name: 'Saltar al contenido' })).toHaveAttribute(
       'href',
       '#home-content',
@@ -35,12 +42,16 @@ describe('aplicación DND', () => {
     })
     expect(window.location.hash).toBe('#/')
 
-    fireEvent.click(screen.getByRole('link', { name: 'Empezar aventura' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Inicio' }))
     expect(mapStage.scrollIntoView).toHaveBeenCalledWith({
       behavior: 'smooth',
       block: 'start',
     })
     expect(window.location.hash).toBe('#/')
+
+    fireEvent.click(screen.getByRole('link', { name: 'Empezar aventura' }))
+    expect(screen.getByRole('heading', { name: 'Tus personajes' })).toBeInTheDocument()
+    expect(window.location.hash).toBe('#/dashboard')
   })
 
   it('muestra el panel demostrativo al acceder a la ruta hash /dashboard', () => {
@@ -81,6 +92,41 @@ describe('aplicación DND', () => {
     })
     expect(document.activeElement).toBe(dashboardContent)
     expect(window.location.hash).toBe('#/dashboard')
+  })
+
+  it('mantiene el foco en el diálogo de eliminación y lo devuelve al cerrarlo', async () => {
+    window.location.hash = '#/dashboard'
+
+    render(<App />)
+
+    const opener = screen.getAllByRole('button', { name: /^Eliminar / })[0]
+    opener.focus()
+    fireEvent.click(opener)
+
+    const cancelButton = screen.getByRole('button', { name: 'Cancelar' })
+    const confirmButton = screen.getByRole('button', { name: 'Confirmar eliminación' })
+    expect(document.activeElement).toBe(cancelButton)
+
+    opener.focus()
+    fireEvent.keyDown(opener, { key: 'Tab' })
+    expect(document.activeElement).toBe(cancelButton)
+
+    fireEvent.keyDown(confirmButton, { key: 'Tab' })
+    expect(document.activeElement).toBe(cancelButton)
+    fireEvent.keyDown(cancelButton, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(confirmButton)
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    await waitFor(() => expect(document.activeElement).toBe(opener))
+
+    fireEvent.click(opener)
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar eliminación' }))
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        screen.getAllByRole('button', { name: /^Eliminar / })[0],
+      )
+    })
   })
 
   it('muestra la ficha ficticia al acceder a la ruta hash /ficha/demo', () => {
