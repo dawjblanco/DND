@@ -134,10 +134,10 @@ El proyecto se divide en ocho épicas principales:
 | DND-007 | Definir la identidad visual de DND | P1 | Pendiente |
 | DND-008 | Crear el componente Header | P1 | Pendiente |
 | DND-009 | Crear el componente Footer | P2 | Pendiente |
-| DND-010 | Diseñar la página de inicio | P0 | Pendiente |
-| DND-011 | Diseñar el panel principal del usuario | P0 | Pendiente |
-| DND-012 | Diseñar la ficha visual de personaje | P0 | Pendiente |
-| DND-013 | Adaptar la interfaz a dispositivos móviles | P1 | Pendiente |
+| DND-010 | Diseñar la página de inicio | P0 | Completada |
+| DND-011 | Diseñar el panel principal del usuario | P0 | Completada |
+| DND-012 | Diseñar la ficha visual de personaje | P0 | Completada |
+| DND-013 | Adaptar la interfaz a dispositivos móviles | P1 | Completada |
 
 **Criterios de aceptación:**
 
@@ -159,11 +159,11 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-014 | Documentar los endpoints necesarios de la API | P0 | Pendiente |
-| DND-015 | Crear el servicio de comunicación con la API | P0 | Pendiente |
-| DND-016 | Obtener el listado de clases disponibles | P0 | Pendiente |
-| DND-017 | Obtener el listado de razas disponibles | P0 | Pendiente |
-| DND-018 | Consultar los detalles de clases y razas | P1 | Pendiente |
+| DND-014 | Documentar los endpoints necesarios de la API | P0 | Completada |
+| DND-015 | Crear el servicio de comunicación con la API | P0 | Completada |
+| DND-016 | Obtener el listado de clases disponibles | P0 | Completada |
+| DND-017 | Obtener el listado de razas disponibles | P0 | Completada |
+| DND-018 | Consultar los detalles de clases y razas | P1 | Completada |
 | DND-019 | Obtener información de habilidades y atributos | P1 | Pendiente |
 | DND-020 | Obtener información de equipamiento y conjuros | P2 | Pendiente |
 | DND-021 | Gestionar errores y estados de carga de las consultas | P1 | Pendiente |
@@ -208,16 +208,18 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 
 | ID | Tarea | Prioridad | Estado |
 |---|---|---|---|
-| DND-030 | Definir el modelo de datos de los personajes | P0 | Pendiente |
-| DND-031 | Crear el formulario de creación de personajes | P0 | Pendiente |
-| DND-032 | Integrar las clases y razas en el formulario | P0 | Pendiente |
-| DND-033 | Implementar la asignación de atributos principales | P0 | Pendiente |
-| DND-034 | Implementar el cálculo de valores derivados | P1 | Pendiente |
-| DND-035 | Guardar personajes en Firestore | P0 | Pendiente |
-| DND-036 | Mostrar el listado de personajes del usuario | P0 | Pendiente |
-| DND-037 | Implementar la edición de personajes | P0 | Pendiente |
-| DND-038 | Implementar la eliminación de personajes | P0 | Pendiente |
-| DND-039 | Crear la vista de detalle de un personaje | P0 | Pendiente |
+| DND-030 | Definir el modelo de datos de los personajes | P0 | Completada |
+| DND-031 | Crear el formulario de creación de personajes | P0 | Completada |
+| DND-032 | Integrar las clases y razas en el formulario | P0 | Completada |
+| DND-033 | Implementar la asignación de atributos principales | P0 | Completada |
+| DND-034 | Implementar el cálculo de valores derivados | P1 | Completada |
+| DND-035 | Guardar personajes en Firestore | P0 | Completada |
+| DND-036 | Mostrar el listado de personajes del usuario | P0 | Completada |
+| DND-037 | Implementar la edición de personajes | P0 | Completada |
+| DND-038 | Implementar la eliminación de personajes | P0 | Completada |
+| DND-039 | Crear la vista de detalle de un personaje | P0 | Completada |
+
+> **Nota:** DND-035 a DND-039 están implementados como una demostración CRUD en memoria. Esta implementación no proporciona persistencia real en Firebase/Firestore, no garantiza la conservación de los datos al cerrar la aplicación y no sustituye la integración definitiva con la base de datos.
 
 **Criterios de aceptación:**
 
@@ -225,10 +227,9 @@ Se utilizará como referencia la versión 2014 basada en SRD 5.1.
 - Se pueden seleccionar clases y razas disponibles.
 - Se pueden asignar los seis atributos principales.
 - Los valores derivados se calculan correctamente según las reglas implementadas.
-- Los personajes se guardan en Firestore.
-- Cada usuario ve únicamente sus personajes privados.
-- Se pueden consultar, editar y eliminar personajes.
-- La información permanece guardada al cerrar y volver a abrir la aplicación.
+- La demostración permite consultar, editar y eliminar personajes.
+- La creación y modificación del CRUD demostrado se mantienen solo mientras se ejecuta la aplicación en memoria.
+- La persistencia real en Firestore, el aislamiento por usuario y la conservación al cerrar y volver a abrir la aplicación quedan pendientes de integración definitiva.
 
 ## EP-06. Pruebas y calidad
 

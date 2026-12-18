@@ -135,10 +135,15 @@ function CharacterDetailPage() {
           </header>
 
           <main className="character-content" id="character-content" tabIndex="-1">
+            <p className="character-demo-notice" role="note">
+              <strong>Ficha de referencia DEMO:</strong> estos datos son un ejemplo estático y no
+              se guardan ni persisten.
+            </p>
             <div className="character-representations">
               <section className="character-compact" aria-labelledby="character-name">
                 <div className="character-heading">
                   <div>
+                    <p className="character-demo-label">Personaje ficticio · Demo</p>
                     <h1 id="character-name">Liora Hojaclara</h1>
                     <p className="character-meta">Mediana · Exploradora</p>
                   </div>

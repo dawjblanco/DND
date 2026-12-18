@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#38251a">
+    <meta name="description" content="Boceto estático del creador detallado de personajes de DND.">
+    <title>DND — Crear personaje</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --wood-dark: #241710;
+        --paper: #e9d8ae;
+        --paper-light: #f2e6c6;
+        --ink: #32271b;
+        --ink-soft: #51412c;
+        --forest: #354638;
+        --red: #7c3e32;
+        --brass: #a77a39;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        scroll-padding-top: 1rem;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(8px, 2vw, 25px);
+        background:
+          radial-gradient(ellipse at 50% 48%, rgb(179 123 67 / 17%), transparent 57%),
+          repeating-linear-gradient(3deg, transparent 0 42px, rgb(20 10 5 / 16%) 43px 45px, transparent 47px 88px),
+          repeating-linear-gradient(91deg, rgb(238 187 115 / 4%) 0 2px, transparent 2px 76px),
+          linear-gradient(132deg, #533824 0%, #38251a 48%, #291a13 100%);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.45;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #6d381e;
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 5;
+        top: 0.6rem;
+        left: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        transform: translateY(-160%);
+        background: var(--paper-light);
+        border: 2px solid var(--forest);
+        color: var(--ink);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .table {
+        width: min(1320px, 100%);
+        margin: 0 auto;
+        padding: clamp(7px, 1.2vw, 14px);
+        background:
+          repeating-linear-gradient(0deg, transparent 0 46px, rgb(31 18 11 / 15%) 47px 49px, transparent 50px 94px),
+          repeating-linear-gradient(90deg, rgb(226 175 110 / 5%) 0 2px, transparent 2px 112px),
+          linear-gradient(145deg, #68472e, #3b271c 46%, #5b3b27);
+        border: 1px solid rgb(209 163 101 / 45%);
+        border-radius: 9px;
+        box-shadow: 0 18px 48px rgb(12 7 4 / 52%), inset 0 1px 0 rgb(255 227 174 / 16%), inset 0 0 0 5px rgb(25 14 9 / 18%);
+      }
+
+      .parchment {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(13px, 2vw, 24px) clamp(13px, 2.5vw, 30px) 18px;
+        background:
+          radial-gradient(ellipse at 18% 22%, rgb(255 249 219 / 75%), transparent 40%),
+          radial-gradient(ellipse at 88% 76%, rgb(150 105 53 / 13%), transparent 40%),
+          repeating-linear-gradient(12deg, transparent 0 51px, rgb(120 88 47 / 4%) 52px 53px),
+          linear-gradient(112deg, var(--paper-light), var(--paper) 60%, #e6d2a3);
+        border: 1px solid #94754a;
+        border-radius: 2% 1.3% 2.2% 1.1% / 1.4% 1% 1.6% 1%;
+        box-shadow: 0 7px 14px rgb(15 9 5 / 38%), 0 0 0 5px rgb(34 20 12 / 25%), inset 0 0 0 1px rgb(255 248 219 / 65%), inset 0 0 32px rgb(107 76 37 / 13%);
+      }
+
+      .parchment::before {
+        position: absolute;
+        z-index: 0;
+        inset: 8px;
+        border: 1px solid rgb(112 84 47 / 25%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .site-header,
+      main,
+      .site-footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-header {
+        min-height: 43px;
+        padding-bottom: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 1px solid rgb(102 77 44 / 40%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--forest);
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 29px;
+        height: 29px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--brass);
+        border-radius: 50%;
+        color: var(--red);
+      }
+
+      .primary-nav ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: clamp(0.7rem, 2vw, 1.5rem);
+        list-style: none;
+      }
+
+      .primary-nav a {
+        color: #3e3426;
+        font-family: var(--serif);
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .primary-nav a:hover,
+      .primary-nav a[aria-current="page"] {
+        color: var(--red);
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      main {
+        padding-top: clamp(14px, 2vw, 22px);
+      }
+
+      .intro {
+        margin-bottom: 14px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.25rem;
+        color: #67491f;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin-bottom: 0.22rem;
+        color: #28372c;
+        font-family: var(--serif);
+        font-size: clamp(1.7rem, 3vw, 2.25rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+
+      .intro-copy > p:last-child {
+        margin-bottom: 0;
+        color: #51412c;
+        font-size: 0.84rem;
+      }
+
+      .step-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.48rem;
+        color: #59482d;
+        font-size: 0.7rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .step-indicator span {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #94754a;
+        border-radius: 50%;
+        background: #e4d3ab;
+      }
+
+      .step-indicator .current {
+        background: var(--forest);
+        border-color: var(--forest);
+        color: #fff7e2;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+        align-items: start;
+        gap: clamp(12px, 1.7vw, 20px);
+      }
+
+      .creator-form {
+        min-width: 0;
+      }
+
+      .form-section,
+      .summary-card,
+      .demo-state {
+        min-width: 0;
+        background: rgb(244 231 198 / 82%);
+        border: 1px solid rgb(126 96 53 / 52%);
+        box-shadow: inset 0 0 0 3px rgb(255 249 229 / 36%);
+      }
+
+      .form-section {
+        margin-bottom: 12px;
+        padding: clamp(12px, 1.7vw, 17px);
+      }
+
+      .section-heading {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .section-heading h2,
+      .summary-card h2 {
+        margin-bottom: 0;
+        padding-bottom: 5px;
+        border-bottom: 1px solid rgb(102 77 44 / 35%);
+        color: #2f3d31;
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        line-height: 1.2;
+      }
+
+      .section-note {
+        margin: 0;
+        color: #725a32;
+        font-size: 0.68rem;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+      }
+
+      .field {
+        min-width: 0;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      label,
+      .field-label {
+        margin-bottom: 4px;
+        display: block;
+        color: #423829;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .required {
+        color: var(--red);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        min-height: 39px;
+        padding: 0.55rem 0.65rem;
+        background: rgb(255 250 232 / 82%);
+        border: 1px solid #a48a5c;
+        border-radius: 2px;
+        color: #352c20;
+        font: inherit;
+        font-size: 0.82rem;
+      }
+
+      textarea {
+        min-height: 67px;
+        resize: vertical;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #83745c;
+        opacity: 1;
+      }
+
+      .helper {
+        margin: 4px 0 0;
+        color: #6a5a3e;
+        font-size: 0.67rem;
+      }
+
+      .selection-grid {
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+        border: 0;
+      }
+
+      .choice {
+        position: relative;
+        min-width: 0;
+      }
+
+      .choice input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .choice label {
+        min-height: 67px;
+        margin: 0;
+        padding: 8px 5px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 3px;
+        background: rgb(244 231 198 / 78%);
+        border: 1px solid rgb(126 96 53 / 52%);
+        color: #463a28;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .choice label:hover {
+        background: #f4e8c8;
+      }
+
+      .choice input:checked + label {
+        background: linear-gradient(145deg, #e1d4ae, #eee1ba);
+        border: 2px solid var(--forest);
+        box-shadow: inset 0 0 0 2px rgb(255 249 229 / 48%);
+        color: #293a2d;
+      }
+
+      .choice input:focus-visible + label {
+        outline: 3px solid #6d381e;
+        outline-offset: 2px;
+      }
+
+      .choice-icon {
+        color: #72512b;
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      .choice-name {
+        font-family: var(--serif);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .choice-caption {
+        color: #716142;
+        font-size: 0.57rem;
+        font-weight: 600;
+      }
+
+      .selected-detail {
+        margin-top: 9px;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.6rem 1rem;
+        background:
+          radial-gradient(ellipse at 90% 50%, rgb(126 144 99 / 17%), transparent 43%),
+          linear-gradient(110deg, #eee0b9, #e6d5aa);
+        border-left: 3px solid var(--forest);
+      }
+
+      .selected-detail h3 {
+        margin-bottom: 2px;
+        color: #2f3d31;
+        font-family: var(--serif);
+        font-size: 0.92rem;
+      }
+
+      .selected-detail p {
+        margin: 0;
+        color: #51412c;
+        font-size: 0.69rem;
+      }
+
+      .detail-tag {
+        padding: 0.2rem 0.48rem;
+        background: #d9c99e;
+        border: 1px solid rgb(126 96 53 / 42%);
+        color: #4a3e28;
+        font-size: 0.62rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .attributes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .attribute {
+        min-width: 0;
+        padding: 9px 8px;
+        background: linear-gradient(145deg, #f3e7c7, #e8d8ae);
+        border: 1px solid rgb(126 96 53 / 48%);
+      }
+
+      .attribute-top {
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.3rem;
+      }
+
+      .attribute-name {
+        color: #51412c;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 0.045em;
+        text-transform: uppercase;
+      }
+
+      .modifier {
+        color: #67491f;
+        font-family: var(--serif);
+        font-size: 0.79rem;
+        font-weight: 700;
+      }
+
+      .score-controls {
+        display: grid;
+        grid-template-columns: 26px minmax(35px, 1fr) 26px;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .score-controls button {
+        width: 26px;
+        height: 29px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: #e1d1a9;
+        border: 1px solid #a48a5c;
+        border-radius: 2px;
+        color: #493c27;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .score {
+        width: 100%;
+        min-width: 0;
+        height: 29px;
+        padding: 0 2px;
+        background: #fff9e6;
+        border: 1px solid #a48a5c;
+        color: #29382d;
+        font-family: var(--serif);
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .attribute-hint {
+        margin: 5px 0 0;
+        color: #756343;
+        font-size: 0.58rem;
+      }
+
+      .aside {
+        display: grid;
+        gap: 12px;
+      }
+
+      .summary-card {
+        padding: 14px;
+        position: sticky;
+        top: 12px;
+      }
+
+      .summary-card h2 {
+        margin-bottom: 11px;
+      }
+
+      .portrait-placeholder {
+        min-height: 118px;
+        margin-bottom: 11px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 54%, rgb(244 231 198 / 72%), transparent 58%),
+          repeating-linear-gradient(0deg, transparent 0 31px, rgb(79 95 63 / 8%) 32px 33px),
+          linear-gradient(180deg, #c9c69e, #e1d3ac 73%, #b8a47a);
+        border: 1px solid rgb(102 77 44 / 45%);
+        color: #354638;
+        font-family: var(--serif);
+        font-size: 2.5rem;
+      }
+
+      .portrait-placeholder::before,
+      .portrait-placeholder::after {
+        width: 116px;
+        height: 116px;
+        position: absolute;
+        border: 1px solid rgb(89 104 70 / 34%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .portrait-placeholder::after {
+        width: 88px;
+        height: 88px;
+      }
+
+      .summary-name {
+        margin-bottom: 2px;
+        color: #2c382d;
+        font-family: var(--serif);
+        font-size: 1.24rem;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+
+      .summary-meta {
+        margin: 0 0 10px;
+        color: #51412c;
+        font-size: 0.73rem;
+      }
+
+      .summary-level {
+        margin-bottom: 11px;
+        padding: 7px 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #e8d9b3;
+        border: 1px solid rgb(126 96 53 / 40%);
+        color: #423829;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .summary-level strong {
+        color: #2f3d31;
+        font-family: var(--serif);
+        font-size: 1rem;
+      }
+
+      .summary-stats {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .summary-stat {
+        padding: 6px 3px;
+        background: rgb(255 249 229 / 58%);
+        border: 1px solid rgb(126 96 53 / 35%);
+        text-align: center;
+      }
+
+      .summary-stat dt {
+        color: #655437;
+        font-size: 0.55rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .summary-stat dd {
+        margin: 1px 0 0;
+        color: #29382d;
+        font-family: var(--serif);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .derived-stats {
+        margin: 9px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .derived-stat {
+        min-width: 0;
+        padding: 6px;
+        background: rgb(255 249 229 / 58%);
+        border: 1px solid rgb(126 96 53 / 35%);
+      }
+
+      .derived-stat dt {
+        color: #655437;
+        font-size: 0.58rem;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .derived-stat dd {
+        margin: 3px 0 0;
+        color: #29382d;
+        font-family: var(--serif);
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .derived-stat small {
+        margin-top: 2px;
+        display: block;
+        color: #6a5a3e;
+        font-size: 0.58rem;
+        line-height: 1.25;
+      }
+
+      .summary-note {
+        margin: 10px 0 0;
+        padding-top: 8px;
+        border-top: 1px dotted rgb(102 77 44 / 40%);
+        color: #6a5a3e;
+        font-size: 0.64rem;
+      }
+
+      .demo-state {
+        padding: 11px 12px;
+      }
+
+      .demo-state h2 {
+        margin-bottom: 6px;
+        color: #57452b;
+        font-family: var(--serif);
+        font-size: 0.87rem;
+      }
+
+      .demo-state p {
+        margin: 0;
+        color: #625338;
+        font-size: 0.67rem;
+      }
+
+      .loading-line {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .loading-mark {
+        width: 28px;
+        height: 7px;
+        background: linear-gradient(90deg, #9b8354 0 35%, #e4d4ae 35% 50%, #9b8354 50% 85%, #e4d4ae 85%);
+        border: 1px solid rgb(126 96 53 / 40%);
+      }
+
+      .error-state {
+        border-left: 3px solid #8a4335;
+        background: rgb(245 224 202 / 82%);
+      }
+
+      .error-state h2 {
+        color: #773c30;
+      }
+
+      .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+
+      .button {
+        min-height: 39px;
+        padding: 0.52rem 0.78rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        font: inherit;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button-primary {
+        background: var(--forest);
+        border-color: #26352a;
+        color: #fff7e2;
+      }
+
+      .button-secondary {
+        background: transparent;
+        border-color: #775d34;
+        color: #352c20;
+      }
+
+      .button-primary:hover {
+        background: #26352a;
+      }
+
+      .site-footer {
+        margin-top: 12px;
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-top: 1px solid rgb(102 77 44 / 32%);
+        color: #51412c;
+        font-size: 0.65rem;
+      }
+
+      .site-footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 900px) {
+        .workspace {
+          grid-template-columns: minmax(0, 1fr) 255px;
+        }
+
+        .selection-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 9px;
+        }
+
+        .parchment {
+          padding: 14px;
+        }
+
+        .site-header {
+          align-items: flex-start;
+        }
+
+        .primary-nav ul {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          gap: 0.35rem 0.85rem;
+        }
+
+        .primary-nav a {
+          font-size: 0.78rem;
+        }
+
+        .workspace {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .aside {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: start;
+        }
+
+        .summary-card {
+          position: static;
+          grid-row: span 2;
+        }
+
+        .selection-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 7px;
+        }
+
+        .table {
+          padding: 6px;
+        }
+
+        .parchment {
+          padding: 12px;
+        }
+
+        .site-header {
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .primary-nav,
+        .primary-nav ul {
+          width: 100%;
+        }
+
+        .primary-nav ul {
+          justify-content: space-between;
+          gap: 0.25rem;
+        }
+
+        .primary-nav a {
+          font-size: 0.72rem;
+        }
+
+        .intro {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+
+        .field-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .field-full {
+          grid-column: auto;
+        }
+
+        .selection-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .attributes-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .aside {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .summary-card {
+          grid-row: auto;
+        }
+
+        .portrait-placeholder {
+          min-height: 95px;
+        }
+
+        .site-footer {
+          flex-direction: column;
+          gap: 0.2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="table">
+      <div class="parchment">
+        <header class="site-header">
+          <a class="brand" href="#contenido" aria-label="DND, creador de personajes">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>DND</span>
+          </a>
+          <nav class="primary-nav" aria-label="Navegación principal">
+            <ul>
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#personajes">Mis personajes</a></li>
+              <li><a href="#cuenta">Mi cuenta</a></li>
+              <li><a href="#contenido" aria-current="page">Crear personaje</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <main id="contenido">
+          <section class="intro" aria-labelledby="page-title">
+            <div class="intro-copy">
+              <p class="eyebrow">Cuaderno de aventuras · Nueva ficha</p>
+              <h1 id="page-title">Forja a tu héroe</h1>
+              <p>Reúne sus rasgos, elige su camino y prepara el primer capítulo.</p>
+            </div>
+            <div class="step-indicator" aria-label="Paso 1 de 3: concepto">
+              <span class="current" aria-hidden="true">1</span>
+              <span aria-hidden="true">2</span>
+              <span aria-hidden="true">3</span>
+              <span>Concepto · 1 de 3</span>
+            </div>
+          </section>
+
+          <div class="workspace">
+            <form class="creator-form" aria-label="Creador de personaje de demostración">
+              <section class="form-section" aria-labelledby="identity-title">
+                <div class="section-heading">
+                  <h2 id="identity-title">Identidad del aventurero</h2>
+                  <p class="section-note"><span class="required">*</span> Campo obligatorio</p>
+                </div>
+                <div class="field-grid">
+                  <div class="field field-full">
+                    <label for="character-name">Nombre del personaje <span class="required">*</span></label>
+                    <input id="character-name" name="name" type="text" value="Liora Hojaclara" placeholder="Ej.: Liora Hojaclara">
+                  </div>
+                  <div class="field field-full">
+                    <label for="description">Descripción breve</label>
+                    <textarea id="description" name="description" placeholder="¿Qué historia trae consigo?">Exploradora de los lindes del bosque, de mirada atenta y paso silencioso.</textarea>
+                    <p class="helper">Una frase basta para dejar apuntada su leyenda.</p>
+                  </div>
+                  <div class="field">
+                    <label for="level">Nivel</label>
+                    <input id="level" name="level" type="number" min="1" max="20" value="3">
+                  </div>
+                  <div class="field">
+                    <label for="subrace">Subraza</label>
+                    <select id="subrace" name="subrace">
+                      <option>Mediana piesligeros</option>
+                      <option>Mediana fornida</option>
+                      <option>Sin subraza</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="subclass">Subclase</label>
+                    <select id="subclass" name="subclass">
+                      <option>Exploradora de la espesura</option>
+                      <option>Cazadora</option>
+                      <option>Aún por decidir</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <span class="field-label">Reglas de referencia</span>
+                    <p class="helper">D&amp;D 5.ª edición · 2014</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="form-section" aria-labelledby="race-title">
+                <div class="section-heading">
+                  <h2 id="race-title">Elige una raza</h2>
+                  <p class="section-note">Seleccionada: Mediana</p>
+                </div>
+                <fieldset class="selection-grid" aria-label="Opciones de raza">
+                  <div class="choice">
+                    <input id="race-human" type="radio" name="race">
+                    <label for="race-human"><span class="choice-icon" aria-hidden="true">♙</span><span class="choice-name">Humano</span><span class="choice-caption">Versátil</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-elf" type="radio" name="race">
+                    <label for="race-elf"><span class="choice-icon" aria-hidden="true">⌁</span><span class="choice-name">Elfo</span><span class="choice-caption">Ágil y perspicaz</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-dwarf" type="radio" name="race">
+                    <label for="race-dwarf"><span class="choice-icon" aria-hidden="true">♜</span><span class="choice-name">Enano</span><span class="choice-caption">Firme y tenaz</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-halfling" type="radio" name="race" checked>
+                    <label for="race-halfling"><span class="choice-icon" aria-hidden="true">✦</span><span class="choice-name">Mediana</span><span class="choice-caption">Audaz y afortunada</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-gnome" type="radio" name="race">
+                    <label for="race-gnome"><span class="choice-icon" aria-hidden="true">✧</span><span class="choice-name">Gnomo</span><span class="choice-caption">Ingenioso</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-dragonborn" type="radio" name="race">
+                    <label for="race-dragonborn"><span class="choice-icon" aria-hidden="true">♨</span><span class="choice-name">Dracónido</span><span class="choice-caption">Aliento ancestral</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-tiefling" type="radio" name="race">
+                    <label for="race-tiefling"><span class="choice-icon" aria-hidden="true">◈</span><span class="choice-name">Tiefling</span><span class="choice-caption">Herencia infernal</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="race-half-elf" type="radio" name="race">
+                    <label for="race-half-elf"><span class="choice-icon" aria-hidden="true">❋</span><span class="choice-name">Semielfo</span><span class="choice-caption">Dos mundos</span></label>
+                  </div>
+                </fieldset>
+                <article class="selected-detail" aria-label="Detalle de la raza seleccionada">
+                  <div>
+                    <h3>Mediana · piesligeros</h3>
+                    <p>Pequeña, valiente y difícil de amedrentar. Su tamaño y agilidad hacen buena compañía a quien explora caminos estrechos.</p>
+                  </div>
+                  <span class="detail-tag">Rasgo: afortunado</span>
+                </article>
+              </section>
+
+              <section class="form-section" aria-labelledby="class-title">
+                <div class="section-heading">
+                  <h2 id="class-title">Escoge su clase</h2>
+                  <p class="section-note">Seleccionada: Exploradora</p>
+                </div>
+                <fieldset class="selection-grid" aria-label="Opciones de clase">
+                  <div class="choice">
+                    <input id="class-barbarian" type="radio" name="class">
+                    <label for="class-barbarian"><span class="choice-icon" aria-hidden="true">⚒</span><span class="choice-name">Bárbaro</span><span class="choice-caption">Furia salvaje</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-bard" type="radio" name="class">
+                    <label for="class-bard"><span class="choice-icon" aria-hidden="true">♫</span><span class="choice-name">Bardo</span><span class="choice-caption">Inspiración</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-cleric" type="radio" name="class">
+                    <label for="class-cleric"><span class="choice-icon" aria-hidden="true">✣</span><span class="choice-name">Clérigo</span><span class="choice-caption">Poder divino</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-druid" type="radio" name="class">
+                    <label for="class-druid"><span class="choice-icon" aria-hidden="true">❧</span><span class="choice-name">Druida</span><span class="choice-caption">Fuerza natural</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-fighter" type="radio" name="class">
+                    <label for="class-fighter"><span class="choice-icon" aria-hidden="true">⚔</span><span class="choice-name">Guerrero</span><span class="choice-caption">Dominio marcial</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-monk" type="radio" name="class">
+                    <label for="class-monk"><span class="choice-icon" aria-hidden="true">◉</span><span class="choice-name">Monje</span><span class="choice-caption">Disciplina interior</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-paladin" type="radio" name="class">
+                    <label for="class-paladin"><span class="choice-icon" aria-hidden="true">☼</span><span class="choice-name">Paladín</span><span class="choice-caption">Juramento sagrado</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-ranger" type="radio" name="class" checked>
+                    <label for="class-ranger"><span class="choice-icon" aria-hidden="true">➶</span><span class="choice-name">Explorador</span><span class="choice-caption">Guardián de frontera</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-rogue" type="radio" name="class">
+                    <label for="class-rogue"><span class="choice-icon" aria-hidden="true">◇</span><span class="choice-name">Pícaro</span><span class="choice-caption">Astucia y sigilo</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-sorcerer" type="radio" name="class">
+                    <label for="class-sorcerer"><span class="choice-icon" aria-hidden="true">✺</span><span class="choice-name">Hechicero</span><span class="choice-caption">Magia innata</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-warlock" type="radio" name="class">
+                    <label for="class-warlock"><span class="choice-icon" aria-hidden="true">☽</span><span class="choice-name">Brujo</span><span class="choice-caption">Pacto arcano</span></label>
+                  </div>
+                  <div class="choice">
+                    <input id="class-wizard" type="radio" name="class">
+                    <label for="class-wizard"><span class="choice-icon" aria-hidden="true">✧</span><span class="choice-name">Mago</span><span class="choice-caption">Estudio arcano</span></label>
+                  </div>
+                </fieldset>
+                <article class="selected-detail" aria-label="Detalle de la clase seleccionada">
+                  <div>
+                    <h3>Exploradora · guardiana de los caminos</h3>
+                    <p>Rastreadora y superviviente, combina pericia marcial con conocimiento del mundo natural. Su subclase se elige más adelante.</p>
+                  </div>
+                  <span class="detail-tag">Dado de golpe: d10</span>
+                </article>
+              </section>
+
+              <section class="form-section" aria-labelledby="attributes-title">
+                <div class="section-heading">
+                  <h2 id="attributes-title">Atributos principales</h2>
+                  <p class="section-note">Valores de demostración · ajustables</p>
+                </div>
+                <div class="attributes-grid">
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Fuerza</span><span class="modifier">+0</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Fuerza">−</button><input class="score" type="number" value="10" aria-label="Puntuación de Fuerza"><button type="button" aria-label="Aumentar Fuerza">+</button></div>
+                    <p class="attribute-hint">Potencia física</p>
+                  </div>
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Destreza</span><span class="modifier">+3</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Destreza">−</button><input class="score" type="number" value="16" aria-label="Puntuación de Destreza"><button type="button" aria-label="Aumentar Destreza">+</button></div>
+                    <p class="attribute-hint">Agilidad y reflejos</p>
+                  </div>
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Constitución</span><span class="modifier">+1</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Constitución">−</button><input class="score" type="number" value="13" aria-label="Puntuación de Constitución"><button type="button" aria-label="Aumentar Constitución">+</button></div>
+                    <p class="attribute-hint">Resistencia y vigor</p>
+                  </div>
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Inteligencia</span><span class="modifier">+1</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Inteligencia">−</button><input class="score" type="number" value="12" aria-label="Puntuación de Inteligencia"><button type="button" aria-label="Aumentar Inteligencia">+</button></div>
+                    <p class="attribute-hint">Memoria y razonamiento</p>
+                  </div>
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Sabiduría</span><span class="modifier">+2</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Sabiduría">−</button><input class="score" type="number" value="15" aria-label="Puntuación de Sabiduría"><button type="button" aria-label="Aumentar Sabiduría">+</button></div>
+                    <p class="attribute-hint">Percepción e intuición</p>
+                  </div>
+                  <div class="attribute">
+                    <div class="attribute-top"><span class="attribute-name">Carisma</span><span class="modifier">+0</span></div>
+                    <div class="score-controls"><button type="button" aria-label="Reducir Carisma">−</button><input class="score" type="number" value="11" aria-label="Puntuación de Carisma"><button type="button" aria-label="Aumentar Carisma">+</button></div>
+                    <p class="attribute-hint">Presencia y liderazgo</p>
+                  </div>
+                </div>
+              </section>
+
+              <div class="form-actions">
+                <a class="button button-secondary" href="#contenido">Guardar borrador</a>
+                <a class="button button-primary" href="#contenido">Continuar: detalles <span aria-hidden="true">→</span></a>
+              </div>
+            </form>
+
+            <aside class="aside" aria-label="Vista previa y estados de demostración">
+              <section class="summary-card" aria-labelledby="summary-title">
+                <h2 id="summary-title">Tu personaje</h2>
+                <div class="portrait-placeholder" aria-hidden="true">L</div>
+                <p class="eyebrow">Vista previa · Demo</p>
+                <h3 class="summary-name">Liora Hojaclara</h3>
+                <p class="summary-meta">Mediana piesligeros · Exploradora</p>
+                <div class="summary-level"><span>Nivel</span><strong>3</strong></div>
+                <dl class="summary-stats">
+                  <div class="summary-stat"><dt>FUE</dt><dd>10</dd></div>
+                  <div class="summary-stat"><dt>DES</dt><dd>16</dd></div>
+                  <div class="summary-stat"><dt>CON</dt><dd>13</dd></div>
+                  <div class="summary-stat"><dt>INT</dt><dd>12</dd></div>
+                  <div class="summary-stat"><dt>SAB</dt><dd>15</dd></div>
+                  <div class="summary-stat"><dt>CAR</dt><dd>11</dd></div>
+                </dl>
+                <dl class="derived-stats" aria-label="Valores derivados">
+                  <div class="derived-stat"><dt>Iniciativa</dt><dd>+3<small>DES</small></dd></div>
+                  <div class="derived-stat"><dt>Puntos de golpe iniciales</dt><dd>Por determinar<small>Dependen de clase y CON.</small></dd></div>
+                  <div class="derived-stat"><dt>Percepción pasiva</dt><dd>12<small>10 + SAB</small></dd></div>
+                  <div class="derived-stat"><dt>CA base (sin armadura)</dt><dd>13<small>10 + DES</small></dd></div>
+                </dl>
+                <p class="summary-note">Los datos de esta ficha son ficticios y se muestran únicamente como ejemplo visual.</p>
+              </section>
+
+              <section class="demo-state" aria-labelledby="loading-title">
+                <h2 id="loading-title">Estado demostrativo · Cargando</h2>
+                <p>Consultando el grimorio de opciones...</p>
+                <div class="loading-line"><span class="loading-mark" aria-hidden="true"></span><span class="helper">Cargando razas y clases</span></div>
+              </section>
+
+              <section class="demo-state error-state" aria-labelledby="error-title">
+                <h2 id="error-title">Estado demostrativo · Error</h2>
+                <p role="status">No se pudo consultar el grimorio. Las opciones de ejemplo siguen visibles.</p>
+              </section>
+            </aside>
+          </div>
+        </main>
+
+        <footer class="site-footer" id="cuenta">
+          <p>Propuesta visual estática · Creador de personaje</p>
+          <p>Sin guardado ni conexión a servicios externos.</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

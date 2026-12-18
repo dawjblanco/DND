@@ -245,6 +245,126 @@ Las consultas estarán centralizadas para evitar repetir peticiones y lógica de
 
 Los datos obtenidos se utilizarán para facilitar la creación de personajes. No se utilizará esta API como almacenamiento de los personajes creados por los usuarios.
 
+### 6.2.1. Base y convenciones de la API
+
+La API se consultará mediante la edición 2014, basada en SRD 5.1:
+
+```text
+https://www.dnd5eapi.co/api/2014
+```
+
+Todas las consultas documentadas utilizarán HTTP `GET`. La API pública no requiere autenticación para las operaciones de consulta previstas.
+
+Las respuestas se recibirán en formato JSON. La respuesta de cada listado tendrá, normalmente, una estructura similar a:
+
+```json
+{
+  "count": 12,
+  "results": [
+    {
+      "index": "ejemplo",
+      "name": "Ejemplo",
+      "url": "/api/2014/ejemplo/ejemplo"
+    }
+  ]
+}
+```
+
+`index` será el identificador estable que se utilizará para solicitar el detalle de un recurso. `name` será el nombre que podrá mostrarse en la interfaz y `url` será la ruta relativa correspondiente.
+
+El contrato exacto de detalle puede variar según el tipo de recurso. En general, los objetos incluirán `index`, `name` y `url`, además de campos propios de la clase, raza, característica, habilidad, objeto o conjuro solicitado.
+
+### 6.2.2. Endpoints de listado
+
+| Uso | Endpoint completo | Ruta relativa | Finalidad en DND |
+|---|---|---|---|
+| Clases | `https://www.dnd5eapi.co/api/2014/classes` | `/api/2014/classes` | Obtener las clases disponibles para el formulario de personaje |
+| Razas | `https://www.dnd5eapi.co/api/2014/races` | `/api/2014/races` | Obtener las razas disponibles para el formulario de personaje |
+| Características | `https://www.dnd5eapi.co/api/2014/ability-scores` | `/api/2014/ability-scores` | Obtener las seis características principales |
+| Habilidades | `https://www.dnd5eapi.co/api/2014/skills` | `/api/2014/skills` | Obtener las habilidades disponibles |
+| Equipamiento | `https://www.dnd5eapi.co/api/2014/equipment` | `/api/2014/equipment` | Obtener objetos y categorías de equipamiento |
+| Conjuros | `https://www.dnd5eapi.co/api/2014/spells` | `/api/2014/spells` | Obtener los conjuros disponibles |
+
+Los listados devolverán recursos resumidos mediante `index`, `name` y `url`. Los listados no deberán utilizarse como sustituto de los detalles cuando se necesiten reglas o propiedades específicas.
+
+Ejemplos de peticiones:
+
+```text
+GET https://www.dnd5eapi.co/api/2014/classes
+GET https://www.dnd5eapi.co/api/2014/races
+GET https://www.dnd5eapi.co/api/2014/ability-scores
+GET https://www.dnd5eapi.co/api/2014/skills
+GET https://www.dnd5eapi.co/api/2014/equipment
+GET https://www.dnd5eapi.co/api/2014/spells
+```
+
+### 6.2.3. Patrón de detalle
+
+Los recursos devueltos por los listados podrán consultarse mediante su `index`. El patrón general será:
+
+```text
+GET /api/2014/{recurso}/{index}
+```
+
+Debe combinarse con la URL base para obtener la dirección completa.
+
+| Tipo de recurso | Patrón relativo | Ejemplo de detalle |
+|---|---|---|
+| Clase | `/api/2014/classes/{index}` | `/api/2014/classes/fighter` |
+| Raza | `/api/2014/races/{index}` | `/api/2014/races/human` |
+| Característica | `/api/2014/ability-scores/{index}` | `/api/2014/ability-scores/str` |
+| Habilidad | `/api/2014/skills/{index}` | `/api/2014/skills/perception` |
+| Equipamiento | `/api/2014/equipment/{index}` | `/api/2014/equipment/longsword` |
+| Conjuro | `/api/2014/spells/{index}` | `/api/2014/spells/fireball` |
+
+Ejemplos completos:
+
+```text
+GET https://www.dnd5eapi.co/api/2014/classes/fighter
+GET https://www.dnd5eapi.co/api/2014/races/human
+GET https://www.dnd5eapi.co/api/2014/ability-scores/str
+GET https://www.dnd5eapi.co/api/2014/skills/perception
+GET https://www.dnd5eapi.co/api/2014/equipment/longsword
+GET https://www.dnd5eapi.co/api/2014/spells/fireball
+```
+
+Las rutas alternativas que pueda ofrecer la API para subrecursos no se consideran necesarias para la V1.0. Los detalles mínimos previstos para DND serán los asociados a cada uno de los seis recursos anteriores.
+
+### 6.2.4. Uso previsto en DND
+
+El servicio `dndService.js` será el único encargado de realizar y adaptar las consultas necesarias. Las páginas y componentes no deberán construir URLs ni procesar respuestas HTTP directamente.
+
+El uso previsto será:
+
+1. Consultar `/classes` y `/races` para mostrar las opciones iniciales del formulario.
+2. Consultar el detalle `/classes/{index}` y `/races/{index}` cuando se necesiten datos adicionales de la selección.
+3. Consultar `/ability-scores` para disponer de las características principales y `/skills` para las habilidades.
+4. Consultar los detalles de habilidad mediante `/skills/{index}` si se requiere la descripción o el vínculo con una característica.
+5. Consultar `/equipment` para las opciones de objetos y `/equipment/{index}` para sus propiedades.
+6. Consultar `/spells` para mostrar conjuros disponibles y `/spells/{index}` para mostrar sus datos completos.
+7. Adaptar únicamente los campos necesarios a las estructuras utilizadas por el formulario y por los personajes guardados.
+
+La aplicación podrá conservar referencias mediante `index`, `name`, `url` y los campos que el modelo de personaje determine. Los nombres pueden utilizarse para presentación, pero `index` será la referencia que deberá emplearse al solicitar el detalle.
+
+Los datos consultados no sustituirán el almacenamiento en Cloud Firestore. Los personajes guardados deberán conservar la información suficiente para mostrarse sin realizar una consulta externa imprescindible.
+
+### 6.2.5. Respuestas y errores
+
+El servicio deberá diferenciar al menos estos estados:
+
+| Estado | Comportamiento previsto |
+|---|---|
+| Carga | Indicar que la petición está en curso y evitar acciones duplicadas |
+| Éxito | Validar mínimamente la respuesta y adaptar los datos necesarios |
+| Recurso no encontrado (`404`) | Informar que el recurso solicitado no está disponible |
+| Error HTTP (`4xx` o `5xx`) | Mostrar un mensaje general sin exponer detalles técnicos |
+| Error de red | Informar que no se pudo conectar con la API |
+| Respuesta inválida | Tratar la respuesta como error si no tiene el formato esperado |
+
+Los errores se gestionarán en el servicio o mediante un estado reutilizable, no mediante llamadas individuales en cada componente.
+
+Los errores de la API no impedirán consultar ni editar personajes ya guardados en Firestore. Las llamadas externas serán independientes del almacenamiento de personajes.
+
 # 7. Arquitectura de autenticación
 
 La autenticación se realizará mediante Firebase Authentication.

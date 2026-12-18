@@ -1,19 +1,6 @@
 import { Link } from 'react-router-dom'
-
-const demoCharacters = [
-  {
-    name: 'Arden del Robledal',
-    detail: 'Explorador · Elfo',
-    level: 3,
-    initial: 'A',
-  },
-  {
-    name: 'Maela Bronceclaro',
-    detail: 'Barda · Humana',
-    level: 2,
-    initial: 'M',
-  },
-]
+import CharacterDeleteButton from '../../components/characters/CharacterDeleteButton.jsx'
+import useDemoCharacters from '../../context/useDemoCharacters.js'
 
 function handleInternalAnchorClick(event) {
   const href = event.currentTarget.getAttribute('href')
@@ -48,6 +35,8 @@ function handleInternalAnchorClick(event) {
 }
 
 function DashboardPage() {
+  const { characters, deleteCharacter } = useDemoCharacters()
+
   return (
     <>
       <a
@@ -103,18 +92,22 @@ function DashboardPage() {
               </div>
               <div className="dashboard-create-card">
                 <p>¿Quién se unirá a la próxima aventura?</p>
-                <a
+                <Link
                   className="dashboard-button dashboard-button-primary"
-                  href="#personajes"
-                  onClick={handleInternalAnchorClick}
+                  to="/personajes/crear"
                 >
                   <span className="dashboard-plus" aria-hidden="true">
                     +
                   </span>
-                  Ver personajes de demo
-                </a>
+                  Crear personaje demo
+                </Link>
               </div>
             </section>
+
+            <p className="dashboard-demo-notice" role="note">
+              <strong>Modo DEMO:</strong> los cambios solo viven en la memoria de esta sesión y se
+              perderán al recargar la página.
+            </p>
 
             <section
               className="dashboard-collection"
@@ -123,29 +116,58 @@ function DashboardPage() {
             >
               <div className="dashboard-collection-heading">
                 <h2 id="collection-title">Tus personajes</h2>
-                <p>2 fichas de demostración</p>
+                <p>{characters.length} {characters.length === 1 ? 'ficha demo' : 'fichas demo'}</p>
               </div>
-              <div className="dashboard-character-grid">
-                {demoCharacters.map((character) => (
-                  <article className="dashboard-character-card" key={character.name}>
-                    <div className="dashboard-portrait" aria-hidden="true">
-                      {character.initial}
-                    </div>
-                    <div>
-                      <p className="dashboard-demo-label">Personaje ficticio · Demo</p>
-                      <h3>{character.name}</h3>
-                      <p className="dashboard-character-detail">{character.detail}</p>
-                      <p className="dashboard-character-level">Nivel {character.level}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              {characters.length > 0 ? (
+                <div className="dashboard-character-grid">
+                  {characters.map((character) => (
+                    <article className="dashboard-character-card" key={character.id}>
+                      <div className="dashboard-portrait" aria-hidden="true">
+                        {character.name.trim().charAt(0).toUpperCase() || '✦'}
+                      </div>
+                      <div className="dashboard-character-copy">
+                        <p className="dashboard-demo-label">Personaje ficticio · Demo</p>
+                        <h3>{character.name}</h3>
+                        <p className="dashboard-character-detail">
+                          {character.className} · {character.raceName}
+                        </p>
+                        <p className="dashboard-character-level">Nivel {character.level}</p>
+                        <div className="dashboard-character-actions" aria-label={`Acciones para ${character.name}`}>
+                          <Link
+                            className="dashboard-button dashboard-button-primary"
+                            to={`/personajes/${character.id}`}
+                          >
+                            Ver ficha
+                          </Link>
+                          <Link
+                            className="dashboard-button dashboard-button-secondary"
+                            to={`/personajes/${character.id}/editar`}
+                          >
+                            Editar
+                          </Link>
+                          <CharacterDeleteButton
+                            characterName={character.name}
+                            onConfirm={() => deleteCharacter(character.id)}
+                          />
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="dashboard-empty-state">
+                  <p>Aún no hay personajes en esta sesión demo.</p>
+                  <Link className="dashboard-button dashboard-button-primary" to="/personajes/crear">
+                    Crear personaje demo
+                  </Link>
+                </div>
+              )}
             </section>
           </main>
 
           <footer className="dashboard-footer" id="cuenta">
-            <p>Panel principal · Propuesta visual</p>
-            <p>Los personajes mostrados son datos ficticios de demostración.</p>
+            <p>Panel principal · DEMO</p>
+            <p>Los datos de demostración solo se conservan en memoria mientras esta página está abierta.</p>
           </footer>
         </div>
       </div>
